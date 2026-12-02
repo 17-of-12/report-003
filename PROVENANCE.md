@@ -37,9 +37,12 @@ as such at the bottom.
 9. **Corpus pinned to `MANIFEST.tsv`**, and H1 recomputed with the decile matching the
    registration actually names.
 
-Commits: `8a21e2a` corpus and checks, `54b9fc7` pre-registration, `a06838c` count
-dependence and friction null, `0ef17fa` repo separation, `96ba978` publication,
-`38da35a` H1/H2, `bb76775` pinning and stratification, `7afabd4` handoff.
+Commits: `a68019c` corpus and checks, `7318f6f` pre-registration, `9e0750b` count
+dependence and friction null, `228b080` repo separation, `b4a58d9` publication,
+`0ca1db6` H1/H2, `620abbe` pinning and stratification, `c73abfc` handoff,
+`37c35b4` and `c2e9afb` the scrub. The history in this repository was rewritten once
+before first publication to remove internal paths, so the hashes above are the only
+ones that ever left this host; earlier hashes quoted in conversation are dead.
 
 Receipts of record: `receipts/aggregates.json` (sha256 `18fdedac…`),
 `receipts/h1h2.json` (sha256 `2619775b…`).
