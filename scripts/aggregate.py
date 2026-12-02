@@ -17,7 +17,7 @@ import os, glob, sys, json, random, hashlib, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from rediscovery import extract, ROOT as CORPUS
+from rediscovery import extract, ROOT as CORPUS, pinned_files
 
 SEED = 7
 REPS = 2000
@@ -57,7 +57,8 @@ def main():
 
     import time
     now = time.time()
-    files = sorted(glob.glob(os.path.join(CORPUS, '*.jsonl')))
+    files, _missing, _drift = pinned_files()
+    print(f'corpus: {len(files)} pinned files, {len(_missing)} absent, {len(_drift)} drifted')
     corpus['session_files'] = len(files)
     for path in files:
         if os.path.getmtime(path) > now - 300:

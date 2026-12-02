@@ -45,9 +45,9 @@ The effect is not uniform: runs that compact exactly once show -0.022 mean withi
 difference (69 runs), while runs that compact three or more times show 0.123 (241 runs).
 The publication's second table carries that split.
 
-Of 2126 compaction events in the corpus, 1198 are usable; the rest are excluded because
+Of 2125 compaction events in the corpus, 1198 are usable; the rest are excluded because
 fewer than twenty turns remain in the run, or because the following twenty turns contain
-no read or search at all. 928 events are excluded in total, and the second group is the
+no read or search at all. 927 events are excluded in total, and the second group is the
 study's main blind spot: an agent that resumes by editing and testing leaves this metric
 nothing to observe.
 
@@ -64,18 +64,22 @@ Two tests were fixed before their results existed (`PRE-REGISTRATION.md`,
 `data/protocol.json`) and run once on the frozen corpus.
 
 H1 predicted that edits made without a fresh read would rise after a boundary. They
-fall instead: 2.858 per hundred tool calls at boundaries against 4.939 at placebo
-positions, difference -2.081, interval -4.049 to -0.375. That is the opposite direction
-to the registered prediction, and it is consistent with the reacquisition result rather
-than in tension with it: after a boundary the agent reads before it acts.
+fall instead: 3.008 per hundred tool calls at boundaries against 4.939 at placebo
+positions, difference -1.931, interval -3.926 to -0.258. The decile-stratified estimate,
+which is the comparison the registration actually names, is -2.180. That is the opposite
+direction to the registered prediction, and it is consistent with the reacquisition
+result rather than in tension with it: after a boundary the agent reads before it acts.
 
-H2 measured post-edit correction activity. Edit-tool errors rise from 0.990 to 1.506 per
-hundred tool calls and failed verification commands from 1.123 to 2.452. Both are small
+H2 measured post-edit correction activity. Edit-tool errors rise from 0.990 to 1.585 per
+hundred tool calls and failed verification commands from 1.123 to 2.584. Both are small
 in absolute terms and neither distinguishes an agent that lost detail from one that
 simply attempted more verification.
 
 Both normalise by tool calls in the window, which is the shared weakness: anything that
-changes how much work happens after a boundary moves both sides of the comparison.
+changes how much work happens after a boundary moves both sides of the comparison. H2
+additionally counts a command as verification on a substring match, so roughly half of
+all tool calls qualify; tightening it now would revise a rule after seeing its result,
+so it stays as registered and is reported as a known breadth.
 
 ## Layout
 

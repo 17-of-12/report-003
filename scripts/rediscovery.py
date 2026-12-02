@@ -18,6 +18,39 @@ _os.makedirs(_OUT, exist_ok=True)
 import json, os, glob, sys, collections, re
 
 ROOT = os.path.expandproject-53('~/.pi/agent/sessions/subagents')
+
+def pinned_files(verify=True):
+    """Corpus as frozen in MANIFEST.tsv: every non-volatile file whose sha256 still matches.
+
+    Reproducibility depends on this, not on whatever happens to be in the session directory
+    when a script runs. A file whose bytes moved, or that is not in the manifest, is skipped
+    and reported, never silently included.
+    """
+    import hashlib, time
+    man = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'MANIFEST.tsv')
+    out, missing, drift = [], [], []
+    with open(man) as fh:
+        next(fh)
+        for line in fh:
+            f = line.rstrip('\n').split('\t')
+            if len(f) < 5:
+                continue
+            name, sha, vol = f[0], f[3], f[4]
+            if vol == 'yes':
+                continue
+            path = os.path.join(ROOT, name)
+            if not os.path.exists(path):
+                missing.append(name); continue
+            if verify:
+                h = hashlib.sha256()
+                with open(path, 'rb') as g:
+                    for chunk in iter(lambda: g.read(1 << 20), b''):
+                        h.update(chunk)
+                if h.hexdigest() != sha:
+                    drift.append(name); continue
+            out.append(path)
+    return out, missing, drift
+
 MUTATING = {'edit', 'write', 'apply_patch', 'multiedit'}
 
 def norm_path(p, cwd):

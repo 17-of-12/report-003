@@ -265,7 +265,7 @@
     },
     {
      "tokens": [
-      "2126"
+      "2125"
      ],
      "metric": "e.total",
      "scale": 1,
@@ -283,7 +283,7 @@
     },
     {
      "tokens": [
-      "928"
+      "927"
      ],
      "metric": "e.dropped",
      "scale": 1,
@@ -319,7 +319,7 @@
     },
     {
      "tokens": [
-      "2.858"
+      "3.008"
      ],
      "metric": "h1.real",
      "scale": 1,
@@ -337,7 +337,7 @@
     },
     {
      "tokens": [
-      "-2.081"
+      "-1.931"
      ],
      "metric": "h1.diff",
      "scale": 1,
@@ -346,7 +346,7 @@
     },
     {
      "tokens": [
-      "-4.049"
+      "-3.926"
      ],
      "metric": "h1.ci_lo",
      "scale": 1,
@@ -355,7 +355,7 @@
     },
     {
      "tokens": [
-      "-0.375"
+      "-0.258"
      ],
      "metric": "h1.ci_hi",
      "scale": 1,
@@ -364,7 +364,7 @@
     },
     {
      "tokens": [
-      "1.506"
+      "1.585"
      ],
      "metric": "h2.edit_error.real",
      "scale": 1,
@@ -382,7 +382,7 @@
     },
     {
      "tokens": [
-      "2.452"
+      "2.584"
      ],
      "metric": "h2.verify_failed.real",
      "scale": 1,
@@ -397,6 +397,15 @@
      "scale": 1,
      "fmt": "%.3f",
      "why": "registered test result, printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "-2.180"
+     ],
+     "metric": "h1.stratified",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "decile-stratified H1 estimate; the same registered comparison, weighted by maturity decile"
     }
    ]
   }

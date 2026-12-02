@@ -26,7 +26,7 @@ import os, glob, sys, json, re, random, collections, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from rediscovery import ROOT as CORPUS
+from rediscovery import ROOT as CORPUS, pinned_files
 
 SEED, REPS = 7, 2000
 VERIFY = re.compile(r'\b(test|pytest|make|build|cargo|go test|npm|lean|verify|gate)\b', re.I)
@@ -158,9 +158,7 @@ def main():
     runs = []
     import time
     now = time.time()
-    for path in sorted(glob.glob(os.path.join(CORPUS, '*.jsonl'))):
-        if os.path.getmtime(path) > now - 300:
-            continue
+    for path in pinned_files()[0]:
         try:
             turns, comps, errors = scan(path)
         except Exception:
@@ -173,19 +171,28 @@ def main():
         h1r = collections.Counter(); h1p = collections.Counter()
         h2r = collections.Counter(); h2p = collections.Counter()
         n1r = n1p = n2r = n2p = 0
+        T = max(len(turns), 1)
         for i in ct:
+            d = int(20 * i / T)
             h, n = h1_window(turns, i, errors)
             h1r['hits'] += h; n1r += n
+            h1r[('d', d)] += h; h1r[('n', d)] += n
             out, n2 = h2_window(turns, i, errors)
             h2r.update(out); n2r += n2
         for p in range(20, len(turns) - 40, 7):
             if any(abs(p - i) <= 60 for i in ct):
                 continue
+            d = int(20 * p / T)
             h, n = h1_window(turns, p, errors)
             h1p['hits'] += h; n1p += n
+            h1p[('d', d)] += h; h1p[('n', d)] += n
             out, n2 = h2_window(turns, p, errors)
             h2p.update(out); n2p += n2
         runs.append(dict(run=os.path.basename(path), comps=len(comps), turns=len(turns),
+                         h1_dec={str(k[1]): h1r[k] for k in h1r if isinstance(k, tuple) and k[0] == 'd'},
+                         h1_dec_calls={str(k[1]): h1r[k] for k in h1r if isinstance(k, tuple) and k[0] == 'n'},
+                         h1_plac_dec={str(k[1]): h1p[k] for k in h1p if isinstance(k, tuple) and k[0] == 'd'},
+                         h1_plac_dec_calls={str(k[1]): h1p[k] for k in h1p if isinstance(k, tuple) and k[0] == 'n'},
                          h1_real=h1r['hits'], h1_real_calls=n1r,
                          h1_plac=h1p['hits'], h1_plac_calls=n1p,
                          h2_real=dict(h2r), h2_real_calls=n2r,
@@ -206,7 +213,28 @@ def main():
 
     h1_rh, h1_rc = agg(runs, 'h1_real')
     h1_ph, h1_pc = agg(runs, 'h1_plac')
+
+    def stratified(rs):
+        hits = collections.Counter(); calls = collections.Counter()
+        phits = collections.Counter(); pcalls = collections.Counter()
+        for r in rs:
+            for d, v in r['h1_dec'].items():
+                hits[d] += v
+            for d, v in r['h1_dec_calls'].items():
+                calls[d] += v
+            for d, v in r['h1_plac_dec'].items():
+                phits[d] += v
+            for d, v in r['h1_plac_dec_calls'].items():
+                pcalls[d] += v
+        num = 0.0; w = 0
+        for d in sorted(calls):
+            if not calls[d] or not pcalls[d]:
+                continue
+            num += calls[d] * (rate(hits[d], calls[d]) - rate(phits[d], pcalls[d]))
+            w += calls[d]
+        return num / w if w else None
     print(f"runs={len(runs)}")
+    strat = stratified(runs)
     print(f"H1 edit-without-reacquisition: real {h1_rh}/{h1_rc} = {rate(h1_rh,h1_rc):.3f} per 100 calls | "
           f"placebo {h1_ph}/{h1_pc} = {rate(h1_ph,h1_pc):.3f}")
 
@@ -233,6 +261,7 @@ def main():
         return (obs[int(.025 * len(obs))], obs[int(.975 * len(obs))], sum(1 for x in obs if x <= 0) / len(obs)) if obs else (None, None, None)
 
     lo, hi, p = boot('h1_real')
+    print(f"H1 decile-stratified (registered primary) = {strat:+.3f}")
     print(f"H1 bootstrap diff = {rate(h1_rh,h1_rc)-rate(h1_ph,h1_pc):+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]  P(<=0)={p:.3f}")
     for metric in ('edit_error', 'verify', 'verify_failed', 'reread', 'reedit'):
         blo, bhi, bp = boot('h2_real', metric)
@@ -258,7 +287,8 @@ def main():
         "runs": len(runs),
         "h1": {"real_hits": h1_rh, "real_calls": h1_rc, "real_rate": rate(h1_rh, h1_rc),
                "placebo_hits": h1_ph, "placebo_calls": h1_pc, "placebo_rate": rate(h1_ph, h1_pc),
-               "diff": rate(h1_rh, h1_rc) - rate(h1_ph, h1_pc), "ci_lo": lo, "ci_hi": hi, "p_le_zero": p},
+               "diff": rate(h1_rh, h1_rc) - rate(h1_ph, h1_pc), "ci_lo": lo, "ci_hi": hi, "p_le_zero": p,
+               "decile_stratified": strat},
         "h2": h2,
         "exploratory": {
             "failed_verify_per_100_verify_real": fv_r,

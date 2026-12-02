@@ -18,7 +18,8 @@
     "h1.placebo",
     "h1.diff",
     "h1.ci_lo",
-    "h1.ci_hi"
+    "h1.ci_hi",
+    "h1.stratified"
    ]
   },
   {

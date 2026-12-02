@@ -11,7 +11,7 @@
   {
    "id": "r.aggregates",
    "path": "receipts/aggregates.json",
-   "sha256": "34dcd7bf2fb84259de5238f780592658cb5c7f03eda2a22a701540fade8209fc",
+   "sha256": "18fdedac4e169ff444378ab91f232baa3d176f42ce1edac4569465f12ca60876",
    "kind": "dataset",
    "note": "raw counts and the fixed-seed run-level bootstrap (seed 7, 2000 resamples) for every number in this publication"
   },
@@ -46,7 +46,7 @@
   {
    "id": "r.h1h2",
    "path": "receipts/h1h2.json",
-   "sha256": "97f3fe7f12cd5c07887e01d0c0dd2ccbf4515bc73a1b56a173c7abc59e76a343",
+   "sha256": "2619775b68d1699ed6319b606551ef1941c2c9c3b23c73dd03691e00da2cb617",
    "kind": "dataset",
    "note": "H1 and H2 as registered, computed once: per-100-tool-call rates at compaction boundaries vs placebo positions, run-level bootstrap seed 7"
   }

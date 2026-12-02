@@ -136,6 +136,7 @@ def main():
         ('h1', 'h1.diff', 'raw.h1.diff', '%.3f', CTX_H1),
         ('h1', 'h1.ci_lo', 'raw.h1.ci_lo', '%.3f', CTX_H1),
         ('h1', 'h1.ci_hi', 'raw.h1.ci_hi', '%.3f', CTX_H1),
+        ('h1', 'h1.stratified', 'raw.h1.decile_stratified', '%.3f', CTX_H1),
         ('h2', 'h2.edit_error.real', 'raw.edit_error.real_rate', '%.3f', CTX_H2),
         ('h2', 'h2.edit_error.placebo', 'raw.edit_error.placebo_rate', '%.3f', CTX_H2),
         ('h2', 'h2.edit_error.diff', 'raw.edit_error.diff', '%.3f', CTX_H2),

@@ -14,7 +14,7 @@
     "across_ov": 1310,
     "across_post": 4941,
     "prepair_ov": 655,
-    "prepair_post": 3898,
+    "prepair_post": 3897,
     "postpair_ov": 572,
     "postpair_post": 3422,
     "placebo_ov": 42,
@@ -38,7 +38,7 @@
     },
     {
      "id": "w.prepair",
-     "value": 0.168034889687019,
+     "value": 0.16807800872466,
      "derivation": "raw.prepair_ov / raw.prepair_post",
      "renders": [
       "0.168"
@@ -47,7 +47,7 @@
      "unit": "fraction",
      "exploratory": true,
      "context": "1,198 usable boundaries, frozen corpus of 2,452 subagent transcripts, local models",
-     "denominator": 3898
+     "denominator": 3897
     },
     {
      "id": "w.postpair",
@@ -337,18 +337,18 @@
    "title": "Compaction event accounting",
    "receipt": "r.aggregates",
    "raw": {
-    "total": 2126,
+    "total": 2125,
     "usable": 1198,
-    "drop_end": 461,
+    "drop_end": 460,
     "drop_read": 467
    },
    "numbers": [
     {
      "id": "e.total",
-     "value": 2126,
+     "value": 2125,
      "derivation": "raw.total",
      "renders": [
-      "2126"
+      "2125"
      ],
      "receipt": "r.aggregates",
      "unit": "events",
@@ -369,10 +369,10 @@
     },
     {
      "id": "e.dropped",
-     "value": 928,
+     "value": 927,
      "derivation": "raw.drop_end + raw.drop_read",
      "renders": [
-      "928"
+      "927"
      ],
      "receipt": "r.aggregates",
      "unit": "events",
@@ -387,26 +387,27 @@
    "receipt": "r.h1h2",
    "raw": {
     "h1": {
-     "ci_hi": -0.3749744286155763,
-     "ci_lo": -4.048670097813145,
-     "diff": -2.081284971127138,
-     "p_le_zero": 0.992,
+     "ci_hi": -0.2581731422620641,
+     "ci_lo": -3.9261861024562674,
+     "decile_stratified": -2.1804231675566585,
+     "diff": -1.9311940868338406,
+     "p_le_zero": 0.9885,
      "placebo_calls": 5689,
      "placebo_hits": 281,
      "placebo_rate": 4.939356653190368,
-     "real_calls": 36913,
-     "real_hits": 1055,
-     "real_rate": 2.8580716820632297
+     "real_calls": 35038,
+     "real_hits": 1054,
+     "real_rate": 3.008162566356527
     },
-    "runs": 721
+    "runs": 712
    },
    "numbers": [
     {
      "id": "h1.real",
-     "value": 2.8580716820632297,
+     "value": 3.0081625663565275,
      "derivation": "raw.h1.real_hits / raw.h1.real_calls * 100",
      "renders": [
-      "2.858"
+      "3.008"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",
@@ -425,10 +426,10 @@
     },
     {
      "id": "h1.diff",
-     "value": -2.081284971127138,
+     "value": -1.9311940868338406,
      "derivation": "raw.h1.diff",
      "renders": [
-      "-2.081"
+      "-1.931"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",
@@ -436,10 +437,10 @@
     },
     {
      "id": "h1.ci_lo",
-     "value": -4.048670097813145,
+     "value": -3.9261861024562674,
      "derivation": "raw.h1.ci_lo",
      "renders": [
-      "-4.049"
+      "-3.926"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",
@@ -447,10 +448,21 @@
     },
     {
      "id": "h1.ci_hi",
-     "value": -0.3749744286155763,
+     "value": -0.2581731422620641,
      "derivation": "raw.h1.ci_hi",
      "renders": [
-      "-0.375"
+      "-0.258"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H1 as registered: every compaction boundary against placebo positions in the same runs, 721 runs"
+    },
+    {
+     "id": "h1.stratified",
+     "value": -2.1804231675566585,
+     "derivation": "raw.h1.decile_stratified",
+     "renders": [
+      "-2.180"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",
@@ -464,62 +476,62 @@
    "receipt": "r.h1h2",
    "raw": {
     "edit_error": {
-     "ci_hi": 0.9593985652659305,
-     "ci_lo": 0.07931715212694246,
-     "diff": 0.5156313888505136,
-     "p_le_zero": 0.0115,
+     "ci_hi": 1.017431964994298,
+     "ci_lo": 0.17643298117543327,
+     "diff": 0.5952843300128675,
+     "p_le_zero": 0.004,
      "placebo": 112,
      "placebo_calls": 11311,
      "placebo_rate": 0.9901865440721421,
-     "real": 1034,
-     "real_calls": 68667,
-     "real_rate": 1.5058179329226558
+     "real": 1031,
+     "real_calls": 65028,
+     "real_rate": 1.5854708740850096
     },
     "verify_failed": {
-     "ci_hi": 2.073698944743161,
-     "ci_lo": 0.457858780572022,
-     "diff": 1.3296144661699596,
-     "p_le_zero": 0.004,
+     "ci_hi": 2.203013379745296,
+     "ci_lo": 0.6013611027014709,
+     "diff": 1.460701677867027,
+     "p_le_zero": 0.001,
      "placebo": 127,
      "placebo_calls": 11311,
      "placebo_rate": 1.1228008133675182,
-     "real": 1684,
-     "real_calls": 68667,
-     "real_rate": 2.452415279537478
+     "real": 1680,
+     "real_calls": 65028,
+     "real_rate": 2.5835024912345452
     },
     "reread": {
-     "ci_hi": 1.3180659191663096,
-     "ci_lo": -0.7773570349483414,
-     "diff": 0.34084675914000173,
-     "p_le_zero": 0.2485,
+     "ci_hi": 1.4094457510901612,
+     "ci_lo": -0.6157084531478492,
+     "diff": 0.443545120423279,
+     "p_le_zero": 0.1965,
      "placebo": 197,
      "placebo_calls": 11311,
      "placebo_rate": 1.7416674034126072,
-     "real": 1430,
-     "real_calls": 68667,
-     "real_rate": 2.082514162552609
+     "real": 1421,
+     "real_calls": 65028,
+     "real_rate": 2.185212523835886
     },
     "reedit": {
-     "ci_hi": 1.4248950864936862,
-     "ci_lo": -3.1898893683294975,
-     "diff": -0.6830414134700789,
-     "p_le_zero": 0.726,
+     "ci_hi": 1.6906492034297624,
+     "ci_lo": -2.835318065295681,
+     "diff": -0.3998983277006465,
+     "p_le_zero": 0.643,
      "placebo": 777,
      "placebo_calls": 11311,
      "placebo_rate": 6.869419149500486,
-     "real": 4248,
-     "real_calls": 68667,
-     "real_rate": 6.1863777360304075
+     "real": 4207,
+     "real_calls": 65028,
+     "real_rate": 6.46952082179984
     },
-    "runs": 721
+    "runs": 712
    },
    "numbers": [
     {
      "id": "h2.edit_error.real",
-     "value": 1.5058179329226558,
+     "value": 1.5854708740850096,
      "derivation": "raw.edit_error.real_rate",
      "renders": [
-      "1.506"
+      "1.585"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",
@@ -538,10 +550,10 @@
     },
     {
      "id": "h2.edit_error.diff",
-     "value": 0.5156313888505136,
+     "value": 0.5952843300128675,
      "derivation": "raw.edit_error.diff",
      "renders": [
-      "0.516"
+      "0.595"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",
@@ -549,10 +561,10 @@
     },
     {
      "id": "h2.verify_failed.real",
-     "value": 2.452415279537478,
+     "value": 2.5835024912345452,
      "derivation": "raw.verify_failed.real_rate",
      "renders": [
-      "2.452"
+      "2.584"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",
@@ -571,10 +583,10 @@
     },
     {
      "id": "h2.verify_failed.diff",
-     "value": 1.3296144661699596,
+     "value": 1.460701677867027,
      "derivation": "raw.verify_failed.diff",
      "renders": [
-      "1.330"
+      "1.461"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",
@@ -582,10 +594,10 @@
     },
     {
      "id": "h2.verify_failed.ci_lo",
-     "value": 0.457858780572022,
+     "value": 0.6013611027014709,
      "derivation": "raw.verify_failed.ci_lo",
      "renders": [
-      "0.458"
+      "0.601"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",
@@ -593,10 +605,10 @@
     },
     {
      "id": "h2.verify_failed.ci_hi",
-     "value": 2.073698944743161,
+     "value": 2.203013379745296,
      "derivation": "raw.verify_failed.ci_hi",
      "renders": [
-      "2.074"
+      "2.203"
      ],
      "receipt": "r.h1h2",
      "unit": "per 100 tool calls",

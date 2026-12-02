@@ -45,15 +45,15 @@
  "corpus": {
   "local_output_tokens": 0,
   "local_runs": 0,
-  "parsed_runs": 2442,
+  "parsed_runs": 2441,
   "remote_runs": 0,
-  "session_files": 2452,
-  "volatile_skipped": 2
+  "session_files": 2449,
+  "volatile_skipped": 0
  },
  "events": {
   "dropped_no_read": 467,
-  "dropped_run_end": 461,
-  "total": 2126,
+  "dropped_run_end": 460,
+  "total": 2125,
   "usable": 1198
  },
  "schema": "agent-compaction-study/aggregates/1",
@@ -67,6 +67,6 @@
   "postpair_ov": 572,
   "postpair_post": 3422,
   "prepair_ov": 655,
-  "prepair_post": 3898
+  "prepair_post": 3897
  }
 }

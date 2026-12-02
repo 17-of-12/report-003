@@ -31,9 +31,9 @@ scales with how many times the run has been through it.
 
 Two tests were registered before their results existed, to separate navigation from
 lost knowledge. The first predicted that edits made without a fresh read would increase
-after a boundary. They decrease: 2.858 per hundred tool calls at boundaries against
-4.939 at placebo positions, a difference of -2.081 with a 95\% interval of -4.049 to
--0.375. The second found small increases in edit-tool errors (from 0.990 to 1.506) and in failed verification commands (from 1.123 to 2.452). Neither elevation restores the forgetting reading: an agent that re-reads more before editing is behaving like one that knows what it lacks.
+after a boundary. They decrease: 3.008 per hundred tool calls at boundaries against
+4.939 at placebo positions, a difference of -1.931 with a 95\% interval of -3.926 to
+-0.258. The second found small increases in edit-tool errors (from 0.990 to 1.585) and in failed verification commands (from 1.123 to 2.584). Neither elevation restores the forgetting reading: an agent that re-reads more before editing is behaving like one that knows what it lacks.
 \end{abstract}
 
 \section{What was measured}
@@ -55,7 +55,7 @@ cleaning moves the estimate by less than three thousandths.
 
 Compaction fires at 143,616 tokens, not at the server's advertised 200,000. The client
 declares a 160,000-token window for this model and reserves 16,384 for generation; the
-trigger is the difference. All 2,126 boundaries in the frozen corpus fall where that
+trigger is the difference. All 2,125 boundaries in the frozen corpus fall where that
 budget predicts.
 
 \section{Results}
@@ -105,11 +105,11 @@ compacts once shows nothing; the effect appears with repetition.}
 \toprule
 registered test & per hundred tool calls \\
 \midrule
-H1 edit without reacquisition, boundary & 2.858 \\
+H1 edit without reacquisition, boundary & 3.008 \\
 H1 edit without reacquisition, placebo & 4.939 \\
-H2 edit error, boundary & 1.506 \\
+H2 edit error, boundary & 1.585 \\
 H2 edit error, placebo & 0.990 \\
-H2 failed verification, boundary & 2.452 \\
+H2 failed verification, boundary & 2.584 \\
 H2 failed verification, placebo & 1.123 \\
 \bottomrule
 \end{tabularx}
@@ -122,7 +122,7 @@ attempted more verification.}
 
 \section{Limitations, stated as limits}
 
-Only 1,198 of the 2,126 boundaries are usable: 461 leave fewer than twenty turns in the
+Only 1,198 of the 2,125 boundaries are usable: 461 leave fewer than twenty turns in the
 run, and 467 are followed by twenty turns in which the agent read or searched nothing at
 all. The second group is a genuine blind spot rather than a nuisance. If compaction
 sends an agent straight into edits and test runs, this metric cannot see whether the
@@ -135,7 +135,11 @@ navigation, and nothing in this study separates them.
 
 The two registered tests carry one shared weakness: both normalise by tool calls in the
 window, so a boundary that changes how much work happens at all changes both sides of
-the comparison. H1's reversal is best read as a statement about ordering, not about
+the comparison. A second weakness is specific to H2: its definition of a verification
+command is a substring match, which catches any shell command whose text contains
+build, test, make or gate, including incidental uses. Roughly half of all tool calls
+qualify. Tightening that match now would change a rule after its result was seen, so it
+is left as registered and recorded here as a known breadth, not silently repaired. H1's reversal is best read as a statement about ordering, not about
 outcome quality: after a boundary the agent acquires information before it acts. That is
 either good practice or an artefact of the metric, and this design cannot tell which.
 
