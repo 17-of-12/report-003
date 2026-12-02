@@ -37,7 +37,7 @@
   },
   {
    "id": "host",
-   "pattern": "\\b(the local inference host|the local inference host|the local inference host|the local inference host)\\b",
+   "pattern": "\\b(melchior|halogen|casper|balthasar)\\b",
    "why": "internal inference host names"
   },
   {
