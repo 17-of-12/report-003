@@ -111,7 +111,7 @@
       "0.135"
      ],
      "receipt": "r.aggregates",
-     "unit": "fraction",
+     "unit": "difference, fraction",
      "context": "reference curve built on non-boundary windows from both control populations",
      "exploratory": true,
      "review": "the expectation mixes placebo and non-compacted windows (159 and 1,832); separate estimates are in REVIEW-RESPONSE.md"
@@ -165,7 +165,7 @@
       "0.093"
      ],
      "receipt": "r.aggregates",
-     "unit": "fraction",
+     "unit": "difference, fraction",
      "context": "run-level cluster bootstrap, seed 7, 2,000 resamples",
      "exploratory": true
     },
@@ -177,7 +177,7 @@
       "0.071"
      ],
      "receipt": "r.aggregates",
-     "unit": "fraction",
+     "unit": "difference, fraction",
      "context": "run-level cluster bootstrap, seed 7, 2,000 resamples",
      "exploratory": true
     },
@@ -189,7 +189,7 @@
       "0.113"
      ],
      "receipt": "r.aggregates",
-     "unit": "fraction",
+     "unit": "difference, fraction",
      "context": "run-level cluster bootstrap, seed 7, 2,000 resamples",
      "exploratory": true
     }
@@ -226,7 +226,7 @@
       "-0.022"
      ],
      "receipt": "r.aggregates",
-     "unit": "fraction",
+     "unit": "difference, fraction",
      "context": "runs split by number of compactions; eligibility differs from the primary analysis",
      "exploratory": true
     },
@@ -250,7 +250,7 @@
       "0.123"
      ],
      "receipt": "r.aggregates",
-     "unit": "fraction",
+     "unit": "difference, fraction",
      "context": "runs split by number of compactions; eligibility differs from the primary analysis",
      "exploratory": true
     },
@@ -262,7 +262,7 @@
       "0.134"
      ],
      "receipt": "r.aggregates",
-     "unit": "fraction",
+     "unit": "difference, fraction",
      "context": "runs split by number of compactions; eligibility differs from the primary analysis",
      "exploratory": true,
      "review": "turn-matched multi-compaction subset (n=104) from the exploratory check; value carried in receipts/compaction_count_check.json"
@@ -395,7 +395,7 @@
       "-1.931"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "per 100 tool calls",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -407,7 +407,7 @@
       "-2.164"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "per 100 tool calls",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -419,7 +419,7 @@
       "-4.684"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -431,7 +431,7 @@
       "-0.480"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     }
@@ -563,7 +563,7 @@
       "-2.434"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "per 100 tool calls",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -575,7 +575,7 @@
       "-2.175"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "per 100 tool calls",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -587,7 +587,7 @@
       "-4.570"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -599,7 +599,7 @@
       "-0.085"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     }
@@ -794,7 +794,7 @@
       "0.163"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -806,7 +806,7 @@
       "-0.368"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -818,7 +818,7 @@
       "0.772"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -830,7 +830,7 @@
       "-0.158"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -842,7 +842,7 @@
       "-0.752"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     },
@@ -854,7 +854,7 @@
       "0.256"
      ],
      "receipt": "r.h1h2_rev3",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
      "exploratory": true
     }
@@ -892,7 +892,8 @@
      "receipt": "r.h1h2_rev3",
      "unit": "runs",
      "context": "composition of the analysed runs; exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
-     "exploratory": true
+     "exploratory": true,
+     "bounded_by": "comp.runs"
     },
     {
      "id": "comp.support",
@@ -904,7 +905,8 @@
      "receipt": "r.h1h2_rev3",
      "unit": "runs",
      "context": "composition of the analysed runs; exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
-     "exploratory": true
+     "exploratory": true,
+     "bounded_by": "comp.both"
     }
    ]
   },
@@ -957,7 +959,7 @@
       "-1.105"
      ],
      "receipt": "r.model_sensitivity",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
      "exploratory": true
     },
@@ -993,7 +995,7 @@
       "-5.258"
      ],
      "receipt": "r.model_sensitivity",
-     "unit": "fraction",
+     "unit": "difference, per 100 tool calls",
      "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
      "exploratory": true
     }
@@ -1031,7 +1033,8 @@
      "receipt": "r.threshold_check",
      "unit": "events",
      "context": "tokensBefore over every boundary in the pinned corpus",
-     "exploratory": true
+     "exploratory": true,
+     "bounded_by": "t.events"
     },
     {
      "id": "t.median",
@@ -1087,7 +1090,7 @@
       "1.330"
      ],
      "receipt": "r.aggregates",
-     "unit": "per 100 tool calls",
+     "unit": "withdrawn figure",
      "exploratory": true,
      "review": "withdrawn",
      "context": "revision 1: verification counted once per edit, denominator from H1"
@@ -1100,7 +1103,7 @@
       "0.149"
      ],
      "receipt": "r.aggregates",
-     "unit": "per 100 tool calls",
+     "unit": "withdrawn figure",
      "exploratory": true,
      "review": "withdrawn",
      "context": "revision 2: 40-turn numerator over 20-turn denominator"
@@ -1140,7 +1143,8 @@
      "receipt": "r.aggregates",
      "unit": "events",
      "exploratory": true,
-     "context": "every compaction record in the pinned corpus"
+     "context": "every compaction record in the pinned corpus",
+     "bounded_by": "t.events"
     },
     {
      "id": "e.drop_end",
@@ -1152,7 +1156,8 @@
      "receipt": "r.aggregates",
      "unit": "events",
      "exploratory": true,
-     "context": "every compaction record in the pinned corpus"
+     "context": "every compaction record in the pinned corpus",
+     "bounded_by": "t.events"
     },
     {
      "id": "e.drop_read",
@@ -1164,7 +1169,8 @@
      "receipt": "r.aggregates",
      "unit": "events",
      "exploratory": true,
-     "context": "every compaction record in the pinned corpus"
+     "context": "every compaction record in the pinned corpus",
+     "bounded_by": "t.events"
     }
    ]
   }
