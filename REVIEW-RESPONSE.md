@@ -99,3 +99,60 @@ python3 scripts/h1h2.py        # revision 1 receipt, unchanged:  2619775b…
 python3 scripts/h1h2_rev2.py   # revision 2 receipt:            69ec603c…
 python3 -m pytest tests/ -q    # 8 synthetic regression tests for the corrected windows
 ```
+
+
+# Round 2: review of revision 2, and what it changed
+
+Revision 2 was reviewed and rejected. Five findings, all reproduced here before anything
+was rewritten:
+
+| finding | verified how | result |
+|---|---|---|
+| R2-01 H2 divided by H1's 20-turn denominator | `collect()` unpacks `out, c2` and never uses `c2` | confirmed; 37 runs had a metric count above their recorded denominator |
+| R2-02 verification before the first edit counted as post-edit | `h2_window()` scans `range(i, end)` once `edited` is true | confirmed |
+| R2-03 only 2 runs carry both arms in the same decile | recomputed from `receipts/h1h2-rev2.json` | confirmed: 74 runs have both arms, 2 share a decile |
+| R2-04 H2 was never stratified | `stratified()` and `boot()` are called with H1 only | confirmed, and revision 2's own summary claimed otherwise — that claim was wrong and is retracted here |
+| R2-05 isError vs exit status | `dist/core/tools/bash.js`: `isError: true` iff `exitCode !== 0` | **not a defect**: the mapping is exact for bash. For edit tools it means the edit failed, which is what H2's edit_error intends |
+
+## Why this round matters more than the last one
+
+Revision 2 passed eight tests and produced plausible numbers with a 40-turn numerator over
+a 20-turn denominator. The tests exercised the window functions; the defect lived in the
+line between them. That is the same failure mode as revision 1, one layer up: a checker,
+a test or a gate can only see the invariants it states.
+
+## Revision 3
+
+`scripts/h1h2_rev3.py`, receipt `receipts/h1h2-rev3.json`, 15 tests including seven
+end-to-end ones that build synthetic sessions on disk and run them through `collect()`.
+Invariant violations after aggregation: **0**.
+
+| estimate | population | value |
+|---|---|---|
+| H1 reacquisition, pooled | all 712 runs | -1.931 |
+| H1, decile-stratified | all 712 runs | -2.164, CI [-4.684, -0.480] |
+| H1, decile-stratified | 74 same-run runs | -2.175, CI [-4.570, -0.085] |
+| H2 edit errors, stratified | all runs | +0.711, CI [+0.293, +1.073] |
+| H2 edit errors, stratified | 74 same-run runs | +0.163, CI [-0.368, +0.772] |
+| H2 failed verification, stratified | all runs | +0.068, CI [-0.356, +0.401] |
+| H2 failed verification, stratified | 74 same-run runs | -0.158, CI [-0.752, +0.256] |
+
+**The registered estimator is not estimable on this corpus.** Same-run and same-decile
+joint support is 2 runs. That is a finding about the corpus, not a licence to relax the
+match: both reported populations are labelled exploratory in the receipt, and the paper
+must say so.
+
+Consequences for the claims:
+
+- H1's direction and magnitude survive every population and every estimator tried, with
+  intervals excluding zero. That is now the firmest number in the study.
+- H2 is a null. Revision 1's positive failed-verification result was a counting artefact;
+  revision 2's reversal was a denominator artefact; with both fixed the effect is
+  indistinguishable from zero in the matched population and small in the pooled one.
+
+## Still open
+
+The manuscript still carries revision 1's numbers, and the corrections registry has no
+entries for the retracted H2 results, the 461/460 count, or the grep/find/rg target
+definition. R003-04 through R003-12 remain open as before. Manuscript revision 2 is not
+started, and per the reviewer it should not start until this analysis is accepted.
