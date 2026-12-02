@@ -5,11 +5,15 @@ State of the study as of 2026-12-02. Read this before running anything, then rea
 
 ## Where the work lives
 
-- Repository: `~/project-09/report-003` (local only, **no remote**).
+- Repository: `~/projects/report-003`, published at
+  https://github.com/17-of-12/report-003 (public since 2026-12-02).
+- The history was rewritten before the first push to remove internal paths, project and
+  host names. Hashes quoted in earlier conversations are dead; `PROVENANCE.md` lists the
+  hashes that exist.
 - Corpus it reads: `~/.pi/agent/sessions/subagents/*.jsonl`, frozen by
   `MANIFEST.tsv`. Do not read the corpus directly; use `scripts/rediscovery.pinned_files()`
   so the set matches the manifest and drifted files are reported rather than included.
-- Gate: `~/project-09/project-22` (a separate checkout of
+- Gate: `~/projects/project-22` (a separate checkout of
   github.com/17-of-12/project-22). There is no `project-22` binary on PATH; invoke
   it as a module (below).
 
@@ -56,16 +60,16 @@ State of the study as of 2026-12-02. Read this before running anything, then rea
 ## Reproduce and verify
 
 ```
-cd ~/project-09/report-003
+cd ~/projects/report-003
 python3 scripts/aggregate.py            # -> receipts/aggregates.json  (~20 s)
 python3 scripts/h1h2.py                 # -> receipts/h1h2.json        (~10 s)
 python3 scripts/build_measurements.py   # -> data/measurements.json
 python3 scripts/checks.py               # the six method checks
 python3 scripts/friction.py             # friction / brief-feature associations
 
-cd ~/project-09/project-22
+cd ~/projects/project-22
 python3 -c "from research_gate.cli import main; import sys; \
-  sys.argv=['project-22','check','~/project-09/report-003']; main()"
+  sys.argv=['project-22','check','~/projects/report-003']; main()"
 ```
 
 `aggregate.py` and `h1h2.py` rewrite receipts that `data/receipts.json` pins by sha256.
