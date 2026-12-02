@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\title{Working-State Reacquisition Following Context Compaction\\
+in Autonomous Local Coding Agents: An Observational Study}
+\author{17 of 12 Research}
+\date{December 2026 \quad Technical Report 003 \quad revision 1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long autonomous coding runs periodically discard most of their own history. We measure
+what the agent does immediately afterwards, on a frozen corpus of 2,452 subagent
+transcripts produced by local models across four months of ordinary engineering work.
+The measurement is deliberately mechanical: the share of the file paths an agent
+touches in the twenty turns after a compaction boundary that it had already touched in
+the twenty turns before it. Across a compaction boundary, 0.265 of post-boundary file
+access repeats an earlier target, against 0.168 in the same runs immediately before the
+boundary and 0.117 in runs that never compacted. Conditioning on the size of the
+working set raises rather than lowers the gap: 0.135 excess over what the same working
+set predicts. A run-level cluster bootstrap over 409 runs puts the difference at 0.093
+with a 95\% interval of 0.071 to 0.113.
+
+The effect is not uniform across populations. Runs that compact exactly once show no
+elevation at all, while runs that compact three or more times show a mean within-run
+difference of 0.123. We do not claim that the repeated access is lost knowledge. An
+agent that returns to a file it already knows about has retained navigational state,
+which is the outcome the compaction mechanism is designed to produce. What we establish
+is that the boundary is where reacquisition happens, that it is transient, and that it
+scales with how many times the run has been through it.
+\end{abstract}
+
+\section{What was measured}
+
+Each session is a single-brief autonomous run: one project-53 message, then a trajectory of
+assistant turns and tool calls with no further human input. A \emph{target} is a file
+path the agent read or searched. Windows are twenty turns. The quantity of interest is
+the overlap between the target set of the window before a boundary and the target set
+of the window after it, as a fraction of the latter.
+
+Three controls are used throughout. The \emph{matched pre-window} is the same
+comparison one window earlier, in the same run, where no compaction intervenes: it
+measures ordinary continuity. The \emph{placebo} is the same comparison at turn
+positions in the same runs at least sixty turns from any compaction. The
+\emph{baseline} is adjacent windows in runs that never compacted at all. Targets the
+agent edited inside the pre-window are removed from the post-window set, so re-reading
+a file the agent has just changed does not count as reacquisition; on this corpus that
+cleaning moves the estimate by less than three thousandths.
+
+Compaction fires at 143,616 tokens, not at the server's advertised 200,000. The client
+declares a 160,000-token window for this model and reserves 16,384 for generation; the
+trigger is the difference. All 2,126 boundaries in the frozen corpus fall where that
+budget predicts.
+
+\section{Results}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c}
+\toprule
+window & already-read fraction \\
+\midrule
+across a compaction boundary & 0.265 \\
+matched pre-window, same runs & 0.168 \\
+window after the following & 0.167 \\
+placebo positions, same runs & 0.121 \\
+runs that never compacted & 0.117 \\
+\bottomrule
+\end{tabularx}
+\caption{Overlap of file targets between consecutive twenty-turn windows. Every row is
+the same measurement at a different kind of boundary. The elevation is confined to the
+boundary: one window later the same runs look like their own preceding window.}
+\label{tab:windows}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c}
+\toprule
+population & runs & mean within-run difference \\
+\midrule
+single compaction & 69 & -0.022 \\
+three or more compactions & 241 & 0.123 \\
+\bottomrule
+\end{tabularx}
+\caption{The same measurement split by how many times the run compacted. A run that
+compacts once shows nothing; the effect appears with repetition.}
+\label{tab:count}
+\end{table}
+
+\section{Limitations, stated as limits}
+
+Only 1,198 of the 2,126 boundaries are usable: 461 leave fewer than twenty turns in the
+run, and 467 are followed by twenty turns in which the agent read or searched nothing at
+all. The second group is a genuine blind spot rather than a nuisance. If compaction
+sends an agent straight into edits and test runs, this metric cannot see whether the
+edits were right, and those are exactly the trajectories where a forgotten constraint
+becomes a wrong edit instead of a re-read.
+
+The corpus is 73\% one project. Replication elsewhere is untested. Every number here is
+associational: file reacquisition is consistent with both lost detail and deliberate
+navigation, and nothing in this study separates them.
+
+Two hypotheses about the discriminating measurement, edit without reacquisition and
+post-edit correction activity, were registered in this repository before their results
+existed and are not reported here.
+
+\end{document}

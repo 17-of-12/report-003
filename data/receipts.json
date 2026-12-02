@@ -1,0 +1,22 @@
+{
+  "schema": "project-22/receipts/1",
+  "_doc": [
+    "Two tiers. The primary receipt is receipts/aggregates.json, produced by",
+    "scripts/aggregate.py from the corpus; every measurement derives from fields in it",
+    "and its sha256 is what pins the numbers to an artefact. The secondary receipts are",
+    "the per-event and per-run tables those counts were pooled from, kept so a reader",
+    "can recompute the pooling instead of trusting it."
+  ],
+  "receipts": [
+    {"id": "r.aggregates", "path": "receipts/aggregates.json", "sha256": "34dcd7bf2fb84259de5238f780592658cb5c7f03eda2a22a701540fade8209fc",
+     "kind": "dataset", "note": "raw counts and the fixed-seed run-level bootstrap (seed 7, 2000 resamples) for every number in this publication"},
+    {"id": "r.reacq_events", "path": "csv/reacq_events.tsv", "sha256": "95720f219875b245e8820280b57bd7c6caa2333808c9610ee4e3809528676c34",
+     "kind": "dataset", "note": "one row per compaction event: tokensBefore, pre/post target counts, overlap"},
+    {"id": "r.compaction_events", "path": "csv/compaction_events.tsv", "sha256": "277c5e505cb22d688219e76c8d6e2421d997c1b762d7dfc872e99d64e9316592",
+     "kind": "dataset", "note": "one row per compaction event with its turn index and tokensBefore"},
+    {"id": "r.census", "path": "csv/subagent_census.tsv", "sha256": "bd237bb1ab6e7a57b8b760d98225e5d15f0c59d87e658eb00335c39c0a3ccdbb",
+     "kind": "dataset", "note": "one row per subagent run: model, turns, tokens, peak request size, brief length"},
+    {"id": "r.manifest", "path": "MANIFEST.tsv", "sha256": "c50ac1d0bae2eac6e678e6257ec055d938b2e39e562772542ffbae7239445e10",
+     "kind": "dataset", "note": "frozen corpus: sha256 per session file, three marked volatile"}
+  ]
+}

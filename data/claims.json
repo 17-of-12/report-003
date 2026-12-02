@@ -1,0 +1,66 @@
+{
+ "schema": "project-22/claims/1",
+ "_doc": [
+  "The four assertions the abstract commits to, each bound to the measurements behind",
+  "it and to the rendering that must still carry the sentence. Numbers beyond the",
+  "registered ones in a claim (the bootstrap interval, the excess) are carried by",
+  "further measurements, listed together so the binding is complete."
+ ],
+ "claims": [
+  {
+   "id": "c1-across",
+   "text": "Across a compaction boundary, 0.265 of post-boundary file access repeats an earlier target, against 0.168 in the same runs immediately before the boundary and 0.117 in runs that never compacted.",
+   "metrics": [
+    "w.across",
+    "w.prepair",
+    "w.baseline"
+   ],
+   "context": "1,198 usable boundaries, frozen corpus of 2,452 subagent transcripts, local models",
+   "where": [
+    "manuscript"
+   ]
+  },
+  {
+   "id": "c2-conditioned",
+   "text": "Conditioning on the size of the working set raises rather than lowers the gap: 0.135 excess over what the same working set predicts.",
+   "metrics": [
+    "c.excess",
+    "c.observed",
+    "c.expected"
+   ],
+   "context": "expectation curve built on 1,991 non-boundary windows",
+   "where": [
+    "manuscript"
+   ]
+  },
+  {
+   "id": "c3-bootstrap",
+   "text": "A run-level cluster bootstrap over 409 runs puts the difference at 0.093 with a 95% interval of 0.071 to 0.113.",
+   "metrics": [
+    "b.diff",
+    "b.ci_lo",
+    "b.ci_hi",
+    "b.base",
+    "b.across"
+   ],
+   "context": "seed 7, 2,000 resamples over runs",
+   "where": [
+    "manuscript"
+   ]
+  },
+  {
+   "id": "c4-count",
+   "text": "Runs that compact exactly once show no elevation at all, while runs that compact three or more times show a mean within-run difference of 0.123.",
+   "metrics": [
+    "k.single",
+    "k.multi",
+    "k.single_runs",
+    "k.multi_runs"
+   ],
+   "context": "69 single-compaction runs, 241 runs with three or more",
+   "where": [
+    "manuscript"
+   ]
+  }
+ ]
+}

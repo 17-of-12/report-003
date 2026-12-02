@@ -1,0 +1,263 @@
+{
+ "schema": "project-22/renderings/1",
+ "_doc": [
+  "Cell bindings for the two floats in paper/main.tex. Column 1 carries the row key",
+  "(a window description), column 2 the measured fraction. Every other numeric token",
+  "in the manuscript is prose and is not bound; the prose makes no numeric claim that",
+  "is not a registered measurement or a configuration constant."
+ ],
+ "tables": [
+  {
+   "rendering": "manuscript",
+   "label": "tab:windows",
+   "rows": [
+    {
+     "key": "across a compaction boundary",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "w.across"
+      }
+     ]
+    },
+    {
+     "key": "matched pre-window, same runs",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "w.prepair"
+      }
+     ]
+    },
+    {
+     "key": "window after the following",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "w.postpair"
+      }
+     ]
+    },
+    {
+     "key": "placebo positions, same runs",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "w.placebo"
+      }
+     ]
+    },
+    {
+     "key": "runs that never compacted",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "w.baseline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rendering": "manuscript",
+   "label": "tab:count",
+   "rows": [
+    {
+     "key": "single compaction",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "k.single_runs"
+      },
+      {
+       "col": 3,
+       "metric": "k.single"
+      }
+     ]
+    },
+    {
+     "key": "three or more compactions",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "k.multi_runs"
+      },
+      {
+       "col": 3,
+       "metric": "k.multi"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "readme": [
+  {
+   "rendering": "readme",
+   "exempt": [
+    {
+     "tokens": [
+      "0.265"
+     ],
+     "metric": "w.across",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "0.168"
+     ],
+     "metric": "w.prepair",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "0.121"
+     ],
+     "metric": "w.placebo",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "0.117"
+     ],
+     "metric": "w.baseline",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "0.135"
+     ],
+     "metric": "c.excess",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "0.093"
+     ],
+     "metric": "b.diff",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "0.071"
+     ],
+     "metric": "b.ci_lo",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "0.113"
+     ],
+     "metric": "b.ci_hi",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "-0.022"
+     ],
+     "metric": "k.single",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "0.123"
+     ],
+     "metric": "k.multi",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "69"
+     ],
+     "metric": "k.single_runs",
+     "scale": 1,
+     "fmt": "%d",
+     "why": "count printed as an integer"
+    },
+    {
+     "tokens": [
+      "241"
+     ],
+     "metric": "k.multi_runs",
+     "scale": 1,
+     "fmt": "%d",
+     "why": "count printed as an integer"
+    },
+    {
+     "tokens": [
+      "2126"
+     ],
+     "metric": "e.total",
+     "scale": 1,
+     "fmt": "%d",
+     "why": "count printed as an integer"
+    },
+    {
+     "tokens": [
+      "1198"
+     ],
+     "metric": "e.usable",
+     "scale": 1,
+     "fmt": "%d",
+     "why": "count printed as an integer"
+    },
+    {
+     "tokens": [
+      "928"
+     ],
+     "metric": "e.dropped",
+     "scale": 1,
+     "fmt": "%d",
+     "why": "count printed as an integer"
+    },
+    {
+     "tokens": [
+      "409"
+     ],
+     "metric": "b.runs",
+     "scale": 1,
+     "fmt": "%d",
+     "why": "count printed as an integer"
+    },
+    {
+     "tokens": [
+      "20"
+     ],
+     "why": "window length in turns, a protocol constant of this study"
+    },
+    {
+     "tokens": [
+      "60"
+     ],
+     "why": "placebo guard distance in turns, a protocol constant"
+    },
+    {
+     "tokens": [
+      "95"
+     ],
+     "why": "the confidence level of the bootstrap interval, a protocol constant, not a measured value"
+    }
+   ]
+  }
+ ]
+}

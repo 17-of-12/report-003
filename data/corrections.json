@@ -1,0 +1,44 @@
+{
+ "schema": "project-22/corrections/1",
+ "_doc": [
+  "Superseded exploratory figures. The first pass over this corpus counted an event as",
+  "usable if its post-window contained any read, without also requiring a full twenty",
+  "turns; that admitted boundaries near the end of a run and pooled 1,344 events. The",
+  "pooling was also done by ad-hoc scripts rather than one aggregation. Both were fixed",
+  "in scripts/aggregate.py, and the figures below must no longer appear as current.",
+  "The earlier ~1,590 event count was an estimate that halved the record count; the",
+  "corpus holds one compaction record per event."
+ ],
+ "corrections": [
+  {
+   "id": "x1-usable",
+   "withdrawn": [
+    "x.usable_first_pass"
+   ],
+   "replacement": "e.usable",
+   "scope": "measurement",
+   "date": "2026-12-01",
+   "reason": "eligibility now also requires a complete twenty-turn window; 1,198 of 2,126 events qualify and 4,941 post-targets are pooled (was 1,344 events and 5,465 targets)"
+  },
+  {
+   "id": "x2-across",
+   "withdrawn": [
+    "x.across_first_pass"
+   ],
+   "replacement": "w.across",
+   "scope": "measurement",
+   "date": "2026-12-01",
+   "reason": "same eligibility fix; one aggregation script now replaces per-analysis pooling (was 0.2575 across and 0.2574 mutation-cleaned)"
+  },
+  {
+   "id": "x3-events",
+   "withdrawn": [
+    "x.events_estimated"
+   ],
+   "replacement": "e.total",
+   "scope": "measurement",
+   "date": "2026-12-01",
+   "reason": "the record count was halved as if each event wrote two records; the corpus holds one compaction record per event plus one pre-compaction output record, so 2,126 events is the count (was ~1,590)"
+  }
+ ]
+}

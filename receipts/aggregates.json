@@ -1,0 +1,72 @@
+{
+ "_doc": [
+  "Raw counts behind every number printed in publication/paper/main.tex.",
+  "Computed by scripts/aggregate.py from the frozen corpus in MANIFEST.tsv;",
+  "bootstrap is run-level, seed 7, 2000 resamples.",
+  "Buckets by pre-window target-set size are capped at 10 (min(len(pre),10))."
+ ],
+ "bootstrap": {
+  "across": 0.26598526265747563,
+  "base": 0.17339601769911506,
+  "ci_hi": 0.11281916828689043,
+  "ci_lo": 0.0712069217718991,
+  "diff": 0.09258924495836057,
+  "p_le_zero": 0.0,
+  "reps": 2000,
+  "runs": 409,
+  "seed": 7
+ },
+ "compaction_count": {
+  "buckets": {
+   "1": -0.022415640550651993,
+   "2": 0.038572587748080464,
+   "3": 0.12855317843064223,
+   "4": 0.13850550163810552,
+   "5": 0.13106309546233094
+  },
+  "ci_hi": 0.22954995820130175,
+  "ci_lo": 0.06958094786187698,
+  "diff": 0.1458181913156101,
+  "multi_delta": 0.12340255076495812,
+  "multi_runs": 241,
+  "runs": 426,
+  "single_delta": -0.022415640550651993,
+  "single_runs": 69
+ },
+ "conditioned": {
+  "baseline_windows": 1832,
+  "curve_windows": 1991,
+  "excess": 0.13462929603357385,
+  "expected": 0.13049922046106285,
+  "observed": 0.2651285164946367,
+  "placebo_windows": 159,
+  "real_events": 1198
+ },
+ "corpus": {
+  "local_output_tokens": 0,
+  "local_runs": 0,
+  "parsed_runs": 2442,
+  "remote_runs": 0,
+  "session_files": 2452,
+  "volatile_skipped": 2
+ },
+ "events": {
+  "dropped_no_read": 467,
+  "dropped_run_end": 461,
+  "total": 2126,
+  "usable": 1198
+ },
+ "schema": "agent-compaction-study/aggregates/1",
+ "windows": {
+  "across_ov": 1310,
+  "across_post": 4941,
+  "baseline_ov": 438,
+  "baseline_post": 3735,
+  "placebo_ov": 42,
+  "placebo_post": 348,
+  "postpair_ov": 572,
+  "postpair_post": 3422,
+  "prepair_ov": 655,
+  "prepair_post": 3898
+ }
+}
