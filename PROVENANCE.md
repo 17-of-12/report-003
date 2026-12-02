@@ -20,11 +20,14 @@ as such at the bottom.
    and cannot: error-rate quartiles are 1.7 / 3.2 / 5.2% and repeated failed commands are
    zero at the median. Recorded as untestable here, not as a negative result.
 5. **Compaction-count split.** Effect absent in single-compaction runs (-0.022, n=69),
-   present at three or more (0.123, n=241). This also resolved the selection question.
+   present at three or more (0.123, n=241). This characterised the population in which
+   the effect is observed; selection bias still limits any reading outside it.
    Checked against run length on the pinned corpus: restricting the multi-compaction runs
    to the turn range spanned by the single-compaction runs (58-202 turns, n=104) gives
-   +0.134 against the unrestricted +0.123, so the gap is not run length. Task complexity
-   is not controlled and cannot be with this data.
+   +0.134 against the unrestricted +0.123. Restricting to overlapping run lengths did not
+   eliminate the observed gap. Residual confounding by run length and by task complexity
+   remains possible: restricting a range is not the same as balancing the distributions
+   inside it, and task complexity is not controlled at all.
 6. **Repository separation.** The study moved out of `project-01` after it was pointed
    out that a service repository is the wrong home for research data.
 7. **Publication under project-22.** `gate.json`, `data/`, `paper/main.tex`; every
