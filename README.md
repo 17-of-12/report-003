@@ -118,6 +118,11 @@ range on an unmodified file, identical bash string with no intervening mutation,
 identical search key) found nothing: rates are ~0.3 events per 100 turns before and
 after the boundary, and post-5 turns are the lowest of any window.
 
+## Conventions
+
+Scratch files go in `tmp/` inside this directory (gitignored). Nothing this
+study produces lives in `/tmp` or in another project's tree.
+
 ## Files
 
 - `scripts/rediscovery.py` - corpus walk, literal-repetition detectors, event windows

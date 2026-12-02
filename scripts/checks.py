@@ -9,7 +9,7 @@
 6 event reconciliation   - where the events go
 """
 import os, glob, sys, json, collections, random, statistics as st
-sys.path.insert(0, '/tmp')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rediscovery import extract, ROOT
 
 def fr(turns, lo, hi):

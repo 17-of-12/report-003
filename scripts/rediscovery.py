@@ -12,6 +12,9 @@ Signal definitions (conservative, deterministic only):
 Windows are measured in assistant turns (one assistant message == one turn).
 Control windows are same-run 20-turn windows at least 50 turns from any compaction.
 """
+import os as _os
+_OUT = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'csv')
+_os.makedirs(_OUT, exist_ok=True)
 import json, os, glob, sys, collections, re
 
 ROOT = os.path.expandproject-53('~/.pi/agent/sessions/subagents')
@@ -120,9 +123,9 @@ def count_signals(turns, lo, hi):
 
 def main():
     files = sorted(glob.glob(os.path.join(ROOT, '*.jsonl')))
-    ev_out = open('/tmp/compaction_events.tsv', 'w')
+    ev_out = open(_os.path.join(_OUT, 'compaction_events.tsv'), 'w')
     ev_out.write('run\tevent_idx\tturn_idx\ttokens_before\ttotal_turns\tn_events\tmodel\n')
-    win_out = open('/tmp/rediscovery_windows.tsv', 'w')
+    win_out = open(_os.path.join(_OUT, 'rediscovery_windows.tsv'), 'w')
     win_out.write('run\tclass\trun_event_or_ctrl\tS1\tS2\tS3\tturns\ttools\n')
     processed = runs_with_comp = 0
     tot = collections.defaultdict(collections.Counter)

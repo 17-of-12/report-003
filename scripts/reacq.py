@@ -9,8 +9,11 @@ Baseline: every adjacent 20-turn window pair that is >=50 turns from any compact
 same run. A high post-compaction overlap means the agent is re-reading material it
 already had; the baseline says how much of that is ordinary work.
 """
+import os as _os
+_OUT = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'csv')
+_os.makedirs(_OUT, exist_ok=True)
 import json, os, glob, collections, sys
-sys.path.insert(0, '/tmp')
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from rediscovery import extract, ROOT
 
 def files_read(turns, lo, hi):
@@ -31,9 +34,9 @@ def mutated(turns, lo, hi):
     return s
 
 def main():
-    ev = open('/tmp/reacq_events.tsv', 'w')
+    ev = open(_os.path.join(_OUT, 'reacq_events.tsv'), 'w')
     ev.write('run\tevent\ttokens_before\tpre_files\tpost_files\toverlap\tfrac\tpost_new\n')
-    bl = open('/tmp/reacq_baseline.tsv', 'w')
+    bl = open(_os.path.join(_OUT, 'reacq_baseline.tsv'), 'w')
     bl.write('run\twindow\tpre_files\tpost_files\toverlap\tfrac\n')
     agg_ev = collections.Counter(); agg_bl = collections.Counter()
     per_event = collections.defaultdict(list)
