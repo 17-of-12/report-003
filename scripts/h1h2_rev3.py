@@ -40,6 +40,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+from receipts_io import path as receipt_path
 from rediscovery import pinned_files                                   # noqa: E402
 from h1h2 import scan, edits, reads_before, read_since, tool_calls      # noqa: E402
 
@@ -211,6 +212,7 @@ def main():
     runs = collect()
     matched = [r for r in runs if r['h1_real_calls'] and r['h1_plac_calls']]
     support = common_support(runs)
+    write_receipt_path = receipt_path('h1h2-rev3', overwrite='--overwrite' in sys.argv[1:])
     doc = {'schema': 'agent-compaction-study/h1h2/3',
            '_doc': [
                'Revision 3. Revision 1 and 2 receipts are preserved and not regenerated.',
@@ -267,9 +269,10 @@ def main():
                     bad += 1
     doc['invariant_violations'] = bad
 
-    out = os.path.join(ROOT, 'receipts', 'h1h2-rev3.json')
-    json.dump(doc, open(out, 'w'), indent=1, sort_keys=True)
-    open(out, 'a').write('\n')
+    json.dump(doc, open(write_receipt_path, 'w'), indent=1, sort_keys=True)
+    open(write_receipt_path, 'a').write('\n')
+    out = str(write_receipt_path)
+    print('wrote:', os.path.relpath(out, ROOT))
 
     print(f"runs={len(runs)} both-arms={len(matched)} shared-decile-support={support}")
     print(f"registered estimator: {doc['registered_estimator']}")

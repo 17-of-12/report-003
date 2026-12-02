@@ -63,7 +63,12 @@ H1 predicted that edits made without a fresh read would rise after a boundary. T
 -2.164 across all runs with a 95% interval of -4.684 to -0.480, and -2.175 across the 74
 runs holding both arms with an interval of -4.570 to -0.085. That is the opposite direction
 to the prediction, and it is consistent with the reacquisition result rather than in
-tension with it: after a boundary the agent reads before it acts.
+tension with it. What H1 measures is narrow: edits per hundred tool calls that were not
+preceded by a read of any tracked target. It is not the probability that a read happens
+before an edit, and it does not show that the agent reads *the right thing*. The reading
+that fits both results is a working-state reconstruction after the boundary — the agent
+re-reads and, in the window studied, makes slightly fewer unreacquired edits. That reading
+is an interpretation, not a measurement.
 
 H2 measured post-edit correction activity. In the 74-run population edit errors differ by
 0.163 with an interval of -0.368 to 0.772, and failed verification by -0.158 with an
@@ -103,18 +108,26 @@ and per-run tables. `scripts/` extraction, aggregation, registry generation and 
 
 ## Reproduce
 
-```
-python3 scripts/aggregate.py            # receipts/aggregates.json
-python3 scripts/h1h2.py                 # revision 1 receipt, preserved
-python3 scripts/h1h2_rev2.py            # revision 2 receipt, preserved
-python3 scripts/h1h2_rev3.py            # current analysis
-python3 scripts/build_registries.py     # data/measurements.json from those receipts
-python3 -m pytest tests/ -q             # the full suite, including the end-to-end cases
-```
+Two different things are reproducible here, and the distinction matters.
 
-Verification of the publication:
+**1. From the published receipts — possible for anyone.** Every number in the manuscript is
+bound to a receipt in `receipts/`, and the registry is generated from those receipts, so the
+levels of the publication can be rebuilt and checked without the corpus:
 
 ```
+python3 scripts/build_registries.py     # data/measurements.json from receipts/
+python3 -m pytest tests/ -q             # 18 tests, 8 of them end to end
 python3 -c "from research_gate.cli import main; import sys; \
   sys.argv=['research-gate','check','.']; main()"
 ```
+
+**2. From the raw corpus — not possible outside the machine that holds it.** The session
+transcripts are private and are not in this repository. `MANIFEST.tsv` pins all 2,452 of them
+by sha256 so the corpus can be identified and drift detected, but regenerating the receipts
+requires files that are not published. The analysis scripts are here for inspection; running
+them over a foreign corpus would answer a different question.
+
+**Receipts are written, not overwritten.** `scripts/receipts_io.py` sends a rerun to a
+numbered sibling (`receipts/h1h2-rev3.rerun-1.json`) rather than replacing the committed
+receipt, because the correction history only means something if revision 1's numbers can
+still be read after revision 3 exists. Pass `--overwrite` when you mean to replace one.

@@ -1,0 +1,9 @@
+The analysis code in this repository (scripts/, tests/) is licensed under the Apache
+License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+The manuscript, README and documentation (paper/, *.md, data/) are licensed under Creative
+Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+
+The session corpus the study measures is not included in this repository and is not licensed
+for redistribution. MANIFEST.tsv identifies it by sha256 so that the population can be
+stated precisely without publishing it.

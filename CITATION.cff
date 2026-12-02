@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: "What survives compaction: reacquisition of working state across context boundaries in long agentic sessions"
+message: >-
+  Cite this technical report if you use its measurements or its analysis code. The corpus it
+  measures is not included in the repository.
+type: report
+authors:
+  - family-names: Austin
+    given-names: Shawn
+    affiliation: "17 of 12 Research"
+    orcid: "https://orcid.org/0009-0008-8931-0783"
+    email: austinsr@17of12.com
+repository-code: "https://github.com/17-of-12/report-003"
+url: "https://github.com/17-of-12/report-003"
+license: CC-BY-4.0
+version: "2.0"
+date-released: "2026-12-02"
+identifiers:
+  - type: other
+    value: "report-003 revision 2"
+keywords:
+  - context compaction
+  - agentic coding
+  - working-state reconstruction
+  - reacquisition
+  - reproducibility
+  - large language models
+preferred-citation:
+  type: report
+  title: "What survives compaction: reacquisition of working state across context boundaries in long agentic sessions"
+  authors:
+    - family-names: Austin
+      given-names: Shawn
+      affiliation: "17 of 12 Research"
+  year: 2026
+  license: CC-BY-4.0
+abstract: >-
+  Agent sessions that outgrow their context window are compacted: the transcript is
+  summarised and the session continues from the summary. Measuring 2,125 compaction events
+  across 712 pinned session transcripts, this report finds that after a boundary an agent
+  is more likely to read a file or run a search it already performed before the boundary --
+  0.265 of read and search targets in the twenty turns after a boundary were already
+  acquired, against 0.168 in matched comparison windows and 0.122 at placebo positions, a
+  difference of 0.093 with a 95% interval of 0.071 to 0.113 clustered over 409 runs. The
+  pre-registered confirmatory comparison proved infeasible on this corpus: 2 of 712 runs
+  supply both arms inside one maturity decile. The report documents two withdrawn analysis
+  revisions, the defects that made them wrong, and the invariant that catches them.

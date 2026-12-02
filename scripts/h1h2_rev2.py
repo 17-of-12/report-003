@@ -216,9 +216,10 @@ def main():
                            {str(dk): dv for dk, dv in v.items()} if isinstance(v, collections.defaultdict) else v)
                        for k, v in r.items()} for r in runs]
 
-    out = os.path.join(ROOT, 'receipts', 'h1h2-rev2.json')
-    json.dump(doc, open(out, 'w'), indent=1, sort_keys=True)
-    open(out, 'a').write('\n')
+    from receipts_io import write as write_receipt
+    payload = json.dumps(doc, indent=1, sort_keys=True) + '\n'
+    out = write_receipt('h1h2-rev2', payload, overwrite='--overwrite' in sys.argv[1:])
+    print('wrote:', os.path.relpath(out, ROOT))
     import hashlib
     print(f"runs={len(runs)} matched={len(matched)} real-only={doc['runs_real_only']} placebo-only={doc['runs_plac_only']}")
     for label in ('pooled', 'matched'):

@@ -2,3 +2,6 @@
 gh.md
 __pycache__/
 *.pyc
+receipts/*.rerun-*.json
+build/*.aux
+build/*.log

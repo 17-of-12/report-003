@@ -892,8 +892,7 @@
      "receipt": "r.h1h2_rev3",
      "unit": "runs",
      "context": "composition of the analysed runs; exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
-     "exploratory": true,
-     "bounded_by": "comp.runs"
+     "exploratory": true
     },
     {
      "id": "comp.support",
@@ -905,8 +904,7 @@
      "receipt": "r.h1h2_rev3",
      "unit": "runs",
      "context": "composition of the analysed runs; exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
-     "exploratory": true,
-     "bounded_by": "comp.both"
+     "exploratory": true
     }
    ]
   },
@@ -917,12 +915,18 @@
    "raw": {
     "w": {
      "both_arms": 52,
+     "ci_hi": 0.75197896184824,
+     "ci_lo": -3.4474754644162267,
      "h1_stratified_same_run": -1.105095474644095,
+     "reps": 500,
      "runs": 667
     },
     "f": {
      "both_arms": 22,
+     "ci_hi": 1.1595155898953364,
+     "ci_lo": -18.005654000303803,
      "h1_stratified_same_run": -5.25771881336954,
+     "reps": 500,
      "runs": 45
     }
    },
@@ -964,6 +968,30 @@
      "exploratory": true
     },
     {
+     "id": "m.27.ci_lo",
+     "value": -3.4474754644162267,
+     "derivation": "raw.w.ci_lo",
+     "renders": [
+      "-3.447"
+     ],
+     "receipt": "r.model_sensitivity",
+     "unit": "difference, per 100 tool calls",
+     "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
+     "exploratory": true
+    },
+    {
+     "id": "m.27.ci_hi",
+     "value": 0.75197896184824,
+     "derivation": "raw.w.ci_hi",
+     "renders": [
+      "0.752"
+     ],
+     "receipt": "r.model_sensitivity",
+     "unit": "difference, per 100 tool calls",
+     "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
+     "exploratory": true
+    },
+    {
      "id": "m.flash.runs",
      "value": 45.0,
      "derivation": "raw.f.runs",
@@ -997,6 +1025,143 @@
      "receipt": "r.model_sensitivity",
      "unit": "difference, per 100 tool calls",
      "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
+     "exploratory": true
+    },
+    {
+     "id": "m.flash.ci_lo",
+     "value": -18.005654000303803,
+     "derivation": "raw.f.ci_lo",
+     "renders": [
+      "-18.006"
+     ],
+     "receipt": "r.model_sensitivity",
+     "unit": "difference, per 100 tool calls",
+     "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
+     "exploratory": true
+    },
+    {
+     "id": "m.flash.ci_hi",
+     "value": 1.1595155898953364,
+     "derivation": "raw.f.ci_hi",
+     "renders": [
+      "1.160"
+     ],
+     "receipt": "r.model_sensitivity",
+     "unit": "difference, per 100 tool calls",
+     "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
+     "exploratory": true
+    }
+   ]
+  },
+  {
+   "block": "events",
+   "title": "Compaction events and their exclusions",
+   "receipt": "r.aggregates",
+   "raw": {
+    "dropped_no_read": 467,
+    "dropped_run_end": 460,
+    "total": 2125,
+    "usable": 1198
+   },
+   "numbers": [
+    {
+     "id": "e.total",
+     "value": 2125.0,
+     "derivation": "raw.total",
+     "renders": [
+      "2125"
+     ],
+     "receipt": "r.aggregates",
+     "unit": "events",
+     "context": "every compaction record in the pinned corpus",
+     "exploratory": true
+    },
+    {
+     "id": "e.usable",
+     "value": 1198.0,
+     "derivation": "raw.usable",
+     "renders": [
+      "1198"
+     ],
+     "receipt": "r.aggregates",
+     "unit": "events",
+     "context": "every compaction record in the pinned corpus",
+     "exploratory": true,
+     "bounded_by": "e.total"
+    },
+    {
+     "id": "e.drop_end",
+     "value": 460.0,
+     "derivation": "raw.dropped_run_end",
+     "renders": [
+      "460"
+     ],
+     "receipt": "r.aggregates",
+     "unit": "events",
+     "context": "every compaction record in the pinned corpus",
+     "exploratory": true,
+     "bounded_by": "e.total"
+    },
+    {
+     "id": "e.drop_read",
+     "value": 467.0,
+     "derivation": "raw.dropped_no_read",
+     "renders": [
+      "467"
+     ],
+     "receipt": "r.aggregates",
+     "unit": "events",
+     "context": "every compaction record in the pinned corpus",
+     "exploratory": true,
+     "bounded_by": "e.total"
+    }
+   ]
+  },
+  {
+   "block": "spread",
+   "title": "Concentration of the pinned population",
+   "receipt": "r.project_share",
+   "raw": {
+    "runs": 712,
+    "top_runs": 487
+   },
+   "numbers": [
+    {
+     "id": "p.runs",
+     "value": 712.0,
+     "derivation": "raw.runs",
+     "renders": [
+      "712"
+     ],
+     "receipt": "r.project_share",
+     "unit": "runs",
+     "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
+     "exploratory": true
+    },
+    {
+     "id": "p.top_runs",
+     "value": 487.0,
+     "derivation": "raw.top_runs",
+     "renders": [
+      "487"
+     ],
+     "receipt": "r.project_share",
+     "unit": "runs",
+     "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
+     "exploratory": true,
+     "bounded_by": "p.runs"
+    },
+    {
+     "id": "p.share",
+     "value": 68.39887640449439,
+     "derivation": "raw.top_runs / raw.runs * 100",
+     "renders": [
+      "68"
+     ],
+     "receipt": "r.project_share",
+     "unit": "percent",
+     "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
+     "denominator": 712,
      "exploratory": true
     }
    ]
@@ -1033,8 +1198,7 @@
      "receipt": "r.threshold_check",
      "unit": "events",
      "context": "tokensBefore over every boundary in the pinned corpus",
-     "exploratory": true,
-     "bounded_by": "t.events"
+     "exploratory": true
     },
     {
      "id": "t.median",
@@ -1107,70 +1271,6 @@
      "exploratory": true,
      "review": "withdrawn",
      "context": "revision 2: 40-turn numerator over 20-turn denominator"
-    }
-   ]
-  },
-  {
-   "block": "events",
-   "title": "Event accounting",
-   "receipt": "r.aggregates",
-   "raw": {
-    "total": 2125,
-    "usable": 1198,
-    "drop_end": 460,
-    "drop_read": 467
-   },
-   "numbers": [
-    {
-     "id": "e.total",
-     "value": 2125,
-     "derivation": "raw.total",
-     "renders": [
-      "2125"
-     ],
-     "receipt": "r.aggregates",
-     "unit": "events",
-     "exploratory": true,
-     "context": "every compaction record in the pinned corpus"
-    },
-    {
-     "id": "e.usable",
-     "value": 1198,
-     "derivation": "raw.usable",
-     "renders": [
-      "1198"
-     ],
-     "receipt": "r.aggregates",
-     "unit": "events",
-     "exploratory": true,
-     "context": "every compaction record in the pinned corpus",
-     "bounded_by": "t.events"
-    },
-    {
-     "id": "e.drop_end",
-     "value": 460,
-     "derivation": "raw.drop_end",
-     "renders": [
-      "460"
-     ],
-     "receipt": "r.aggregates",
-     "unit": "events",
-     "exploratory": true,
-     "context": "every compaction record in the pinned corpus",
-     "bounded_by": "t.events"
-    },
-    {
-     "id": "e.drop_read",
-     "value": 467,
-     "derivation": "raw.drop_read",
-     "renders": [
-      "467"
-     ],
-     "receipt": "r.aggregates",
-     "unit": "events",
-     "exploratory": true,
-     "context": "every compaction record in the pinned corpus",
-     "bounded_by": "t.events"
     }
    ]
   }

@@ -296,10 +296,10 @@ def main():
         },
         "per_run": runs,
     }
-    os.makedirs(os.path.join(ROOT, 'receipts'), exist_ok=True)
-    out = os.path.join(ROOT, 'receipts', 'h1h2.json')
-    json.dump(doc, open(out, 'w'), indent=1, sort_keys=True)
-    open(out, 'a').write('\n')
+    from receipts_io import write as write_receipt
+    payload = json.dumps(doc, indent=1, sort_keys=True) + '\n'
+    out = write_receipt('h1h2', payload, overwrite='--overwrite' in sys.argv[1:])
+    print('wrote:', os.path.relpath(out, ROOT))
     print('sha256:', hashlib.sha256(open(out, 'rb').read()).hexdigest())
 
 

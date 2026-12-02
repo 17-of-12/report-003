@@ -23,6 +23,7 @@ model = json.load(open(D('receipts', 'model-sensitivity.json')))
 thr = json.load(open(D('receipts', 'threshold-check.json')))
 
 R1, R3, RM, RT = 'r.aggregates', 'r.h1h2_rev3', 'r.model_sensitivity', 'r.threshold_check'
+RP = 'r.project_share'
 
 CTX = {
     'windows': '20-turn windows over the frozen corpus; targets are read paths and search keys',
@@ -30,17 +31,17 @@ CTX = {
     'boot': 'run-level cluster bootstrap, seed 7, 2,000 resamples',
     'count': 'runs split by number of compactions; eligibility differs from the primary analysis',
     'events': 'every compaction record in the pinned corpus',
-    'h1all': 'exploratory: all 712 runs with a populated arm, decile-stratified',
-    'h1same': 'exploratory: 74 runs populating both arms, decile-stratified',
-    'h2same': 'exploratory: 74 runs populating both arms, decile-stratified',
-    'comp': 'composition of the analysed runs',
-    'model': 'exploratory: runs grouped by the deployment that produced them',
+    'h1all': 'exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified',
+    'h1same': 'exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified',
+    'h2same': 'exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified',
+    'comp': 'composition of the analysed runs; exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified',
+    'model': 'exploratory: runs grouped by the deployment that produced them; 712 runs',
     'thr': 'tokensBefore over every boundary in the pinned corpus',
 }
 
 
 def num(mid, value, expr, fmt, receipt, ctx, denom=None, renders=None, exploratory=True,
-        review=None, unit='fraction'):
+        review=None, unit='fraction', bounded_by=None):
     v = float(value)
     d = {'id': mid, 'value': v, 'derivation': expr, 'renders': renders or [fmt % v],
          'receipt': receipt, 'unit': unit, 'context': ctx}
@@ -50,6 +51,8 @@ def num(mid, value, expr, fmt, receipt, ctx, denom=None, renders=None, explorato
         d['exploratory'] = True
     if review:
         d['review'] = review
+    if bounded_by:
+        d['bounded_by'] = bounded_by
     return d
 
 
@@ -144,9 +147,36 @@ blocks.append({'block': 'models', 'title': 'H1 by deployment (exploratory)', 're
     num('m.27.runs', m27['runs'], 'raw.w.runs', '%.0f', RM, CTX['model'], unit='runs'),
     num('m.27.both', m27['both_arms'], 'raw.w.both_arms', '%.0f', RM, CTX['model'], unit='runs'),
     num('m.27.strat', m27['h1_stratified_same_run'], 'raw.w.h1_stratified_same_run', '%.3f', RM, CTX['model']),
+    num('m.27.ci_lo', m27['ci_lo'], 'raw.w.ci_lo', '%.3f', RM, CTX['model']),
+    num('m.27.ci_hi', m27['ci_hi'], 'raw.w.ci_hi', '%.3f', RM, CTX['model']),
     num('m.flash.runs', mfx['runs'], 'raw.f.runs', '%.0f', RM, CTX['model'], unit='runs'),
     num('m.flash.both', mfx['both_arms'], 'raw.f.both_arms', '%.0f', RM, CTX['model'], unit='runs'),
     num('m.flash.strat', mfx['h1_stratified_same_run'], 'raw.f.h1_stratified_same_run', '%.3f', RM, CTX['model']),
+    num('m.flash.ci_lo', mfx['ci_lo'], 'raw.f.ci_lo', '%.3f', RM, CTX['model']),
+    num('m.flash.ci_hi', mfx['ci_hi'], 'raw.f.ci_hi', '%.3f', RM, CTX['model']),
+]})
+
+ev = json.load(open(D('receipts', 'aggregates.json')))['events']
+blocks.append({'block': 'events', 'title': 'Compaction events and their exclusions',
+               'receipt': R1, 'raw': ev, 'numbers': [
+    num('e.total', ev['total'], 'raw.total', '%.0f', R1, CTX['events'], unit='events'),
+    num('e.usable', ev['usable'], 'raw.usable', '%.0f', R1, CTX['events'], unit='events',
+        bounded_by='e.total'),
+    num('e.drop_end', ev['dropped_run_end'], 'raw.dropped_run_end', '%.0f', R1, CTX['events'],
+        unit='events', bounded_by='e.total'),
+    num('e.drop_read', ev['dropped_no_read'], 'raw.dropped_no_read', '%.0f', R1, CTX['events'],
+        unit='events', bounded_by='e.total'),
+]})
+
+ps = json.load(open(D('receipts', 'project-share.json')))
+blocks.append({'block': 'spread', 'title': 'Concentration of the pinned population',
+               'receipt': RP, 'raw': {'runs': ps['runs'], 'top_runs': ps['top_runs']},
+               'numbers': [
+    num('p.runs', ps['runs'], 'raw.runs', '%.0f', RP, CTX['model'], unit='runs'),
+    num('p.top_runs', ps['top_runs'], 'raw.top_runs', '%.0f', RP, CTX['model'], unit='runs',
+        bounded_by='p.runs'),
+    num('p.share', ps['share_percent'], 'raw.top_runs / raw.runs * 100', '%.0f', RP, CTX['model'],
+        unit='percent', denom=ps['runs']),
 ]})
 
 blocks.append({'block': 'threshold', 'title': 'Boundary token distribution', 'receipt': RT,

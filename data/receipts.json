@@ -77,6 +77,13 @@
    "sha256": "2556501057f814fb49ec41dcd7018939596485359da8ef170b8fd46b1cceb44e",
    "kind": "dataset",
    "note": "tokensBefore distribution over every boundary in the pinned corpus"
+  },
+  {
+   "id": "r.project_share",
+   "path": "receipts/project-share.json",
+   "sha256": "823282f3199411bc55849eb86d83ee1f7be4eb33f86a11cddb53641bb56fba24",
+   "kind": "dataset",
+   "note": "corpus-bound: concentration of the pinned population by project alias"
   }
  ]
 }

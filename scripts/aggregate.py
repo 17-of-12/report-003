@@ -213,7 +213,9 @@ def main():
         },
     }
     os.makedirs(OUT, exist_ok=True)
-    p = os.path.join(OUT, 'aggregates.json')
+    from receipts_io import path as receipt_path
+    p = str(receipt_path('aggregates', overwrite='--overwrite' in sys.argv[1:]))
+    print('wrote:', os.path.relpath(p, ROOT))
     with open(p, 'w') as fh:
         json.dump(doc, fh, indent=1, sort_keys=True)
         fh.write('\n')

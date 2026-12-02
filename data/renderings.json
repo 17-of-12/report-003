@@ -501,6 +501,12 @@
       "3"
      ],
      "why": "revision numbering: an identifier, not a quantity"
+    },
+    {
+     "tokens": [
+      "2,452"
+     ],
+     "why": "the number of session files pinned by MANIFEST.tsv (receipt r.manifest); the corpus itself is not published"
     }
    ]
   }
