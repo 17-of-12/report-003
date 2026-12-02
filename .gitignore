@@ -5,3 +5,4 @@ __pycache__/
 receipts/*.rerun-*.json
 build/*.aux
 build/*.log
+report-003.pdf
