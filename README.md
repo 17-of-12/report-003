@@ -53,6 +53,27 @@ windows), observed 0.2574 vs expected 0.1531, excess **+0.1043**. The effect is
 absent at 0-2 targets (+0.00 to +0.01) and rises to +0.09..+0.18 at 3-10 targets, so
 it is not an artefact of opportunity.
 
+### The effect depends on compaction count
+
+Run-level delta by how many times the run compacted (n=427):
+
+| compactions in run | runs | mean delta |
+|---|---:|---:|
+| 1 | 69 | -0.0331 |
+| 2 | 117 | +0.0591 |
+| 3 | 93 | +0.1525 |
+| 4 | 71 | +0.1464 |
+| 5 | 23 | +0.1391 |
+| 6+ | 54 | +0.1032 |
+
+Runs with 3+ compactions minus runs with exactly one: +0.1715, bootstrap 95% CI
+[+0.0915, +0.2534], P(<=0) < 0.0003. Restricted to the turn range spanned by the
+single-compaction runs (58-202 turns, n=104) the figure is +0.1534, so this is not
+run length alone. The headline result therefore applies to multi-compaction runs;
+runs that compact once show nothing. This also resolves the selection question in
+check 1: the 556 excluded runs were 82% single-compaction, and single-compaction
+runs have no effect to lose.
+
 ### Method checks
 
 1. Selection: 426 of 982 compacted runs are eligible (43.4%). Eligible runs are longer
@@ -70,6 +91,23 @@ it is not an artefact of opportunity.
    for <20 turns remaining, 636 dropped because the agent performed no read or search
    in the following 20 turns.
 
+## The friction hypothesis is not testable in this corpus
+
+Run-level delta against realized-friction proxies (n=427, rank correlations):
+`err_rate` +0.067, `rep_failed` +0.100, `errors` +0.098, `families` +0.089,
+`targets` +0.125, `turns` +0.106, `tools` +0.125, `verify` +0.092. Brief features:
+`brief_len` +0.122, `brief_paths` +0.030, `brief_read_first` +0.130,
+`brief_acceptance` +0.036, `brief_verify` +0.096, `brief_skill` +0.097,
+`brief_numbered` +0.097.
+
+The reason is variance, not absence of effect: tool error rate quartiles are
+1.7% / 3.2% / 5.2%, and the repeated-failed-command count is 0 at both the median
+and the 75th percentile. These runs are already low-friction, so there is almost no
+spread for the hypothesis to work against, and an association of the size hypothesised
+would be attenuated below detectability by the noise in a per-run delta built from
+~3 windows. Report this as untestable here, not as a null result. The only strong
+correlate is `comps` (+0.211), the compaction-count effect above.
+
 ## What this does not show
 
 Re-reading a file is not proof of forgotten content. It is equally consistent with
@@ -85,6 +123,8 @@ after the boundary, and post-5 turns are the lowest of any window.
 - `scripts/rediscovery.py` - corpus walk, literal-repetition detectors, event windows
 - `scripts/reacq.py` - reacquisition metric and matched windows
 - `scripts/checks.py` - the six method checks above
+- `scripts/friction.py` - per-run brief features, realized friction, and the
+  friction/delta association (`csv/friction_runs.tsv`)
 - `csv/subagent_census.tsv` - one row per run: model, turns, tokens, peak input, brief
   size, compaction records
 - `csv/compaction_events.tsv` - event index, turn index, tokensBefore
@@ -96,6 +136,7 @@ after the boundary, and post-5 turns are the lowest of any window.
 python3 scripts/rediscovery.py   # ~9 s, writes csv/rediscovery_windows.tsv
 python3 scripts/reacq.py         # ~9 s, writes csv/reacq_events.tsv
 python3 scripts/checks.py        # ~19 s, prints the six checks
+python3 scripts/friction.py      # ~11 s, writes csv/friction_runs.tsv
 ```
 
 Scripts read the corpus from `~/.pi/agent/sessions/subagents` and skip files whose
