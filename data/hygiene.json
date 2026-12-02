@@ -22,7 +22,8 @@
   "csv/*.tsv",
   "data/*.json",
   "scripts/*.py",
-  "paper/*.tex"
+  "paper/*.tex",
+  "tests/*.py"
  ],
  "forbid": [
   {
