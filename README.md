@@ -11,6 +11,17 @@ is hand-typed: `scripts/build_registries.py` generates the measurement registry 
 receipts, so a value cannot drift from its provenance without the measurements layer
 failing.
 
+## The series
+
+<!-- series:begin -->
+| Work | Where |
+|---|---|
+| REPORT-001 — environmental knowledge accumulation during a long unattended run | [REPORT-001](https://github.com/17-of-12/report-001) |
+| REPORT-002 — verified operational memory, measured against a control | [REPORT-002](https://github.com/17-of-12/report-002) |
+| REPORT-003 — an observational study of autonomous local coding agents | this report (revision 2) |
+| NR-001 — a pre-registered negative result on conditional-memory transplants into frozen language models | [NR-001](https://github.com/17-of-12/report-nr-001) |
+<!-- series:end -->
+
 ## What was measured
 
 The corpus is every subagent session transcript on this host from a four-month period,
