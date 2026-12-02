@@ -32,7 +32,7 @@ A *turn* is one assistant message. Windows are 20 consecutive turns.
 ## Compaction threshold (settled, not assumed)
 
 - server `max_model_len` on the local inference host: 200,000
-- pi configured `contextWindow` for `Qwen3.6-27B-the local inference host`: 160,000
+- pi configured `contextWindow` for the local 27B model: 160,000
   (`~/.pi/agent/extensions/custom-provider.ts`, with the reason inline)
 - `reserveTokens`: 16,384 (`~/.pi/agent/settings.json`)
 - trigger (`dist/core/compaction/compaction.js`, `shouldCompact`):

@@ -10,7 +10,8 @@
   "claims",
   "rendering",
   "protocol",
-  "corrections"
+  "corrections",
+  "hygiene"
  ],
  "registries": {
   "receipts": "data/receipts.json",
@@ -18,7 +19,8 @@
   "claims": "data/claims.json",
   "protocol": "data/protocol.json",
   "corrections": "data/corrections.json",
-  "renderings": "data/renderings.json"
+  "renderings": "data/renderings.json",
+  "hygiene": "data/hygiene.json"
  },
  "renderings": {
   "manuscript": "paper/main.tex",

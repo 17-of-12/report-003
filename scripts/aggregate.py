@@ -53,7 +53,6 @@ def main():
     baseline_bins = collections.defaultdict(list)  # same, non-compacted runs
     corpus = dict(session_files=0, parsed_runs=0, local_runs=0, remote_runs=0,
                   local_output_tokens=0, volatile_skipped=0)
-    LOCAL = ('the local inference host', 'the local inference host', 'project-03', 'the local inference host', 'the local inference host')
 
     import time
     now = time.time()

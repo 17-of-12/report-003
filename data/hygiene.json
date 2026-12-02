@@ -1,0 +1,59 @@
+{
+ "schema": "project-22/hygiene/1",
+ "_doc": [
+  "What this publication must not disclose, declared before the tree was scrubbed and",
+  "then used to drive the scrub. The corpus is real engineering work from a private",
+  "fleet: worktree paths in it name in-flight CVE identifiers, and several files named",
+  "the project-09, hosts and project-53s the corpus came from. Nothing here is a credential; the",
+  "rule is that the public artifact carries the measurement and not the plumbing."
+ ],
+ "scan": [
+  "renderings",
+  "receipts",
+  "globs"
+ ],
+ "globs": [
+  "README.md",
+  "HANDOFF.md",
+  "PROVENANCE.md",
+  "PRE-REGISTRATION.md",
+  "README-EXPLORATORY.md",
+  "gate.json",
+  "csv/*.tsv",
+  "data/*.json",
+  "scripts/*.py",
+  "paper/*.tex"
+ ],
+ "forbid": [
+  {
+   "id": "home-path",
+   "pattern": "/home/[a-z][A-Za-z0-9_.-]*",
+   "why": "an absolute home path names a person and a fleet layout"
+  },
+  {
+   "id": "cve",
+   "pattern": "CVE-[0-9]{4}-[0-9]+",
+   "why": "an in-flight advisory identifier discloses remediation work before it ships"
+  },
+  {
+   "id": "host",
+   "pattern": "\\b(the local inference host|the local inference host|the local inference host|the local inference host)\\b",
+   "why": "internal inference host names"
+  },
+  {
+   "id": "private-key",
+   "pattern": "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+   "why": "a private key must never be in a publication"
+  },
+  {
+   "id": "github-token",
+   "pattern": "\\b(gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,})",
+   "why": "a GitHub token must never be in a publication"
+  },
+  {
+   "id": "provider-key",
+   "pattern": "\\bsk-[A-Za-z0-9]{20,}",
+   "why": "an API key must never be in a publication"
+  }
+ ]
+}

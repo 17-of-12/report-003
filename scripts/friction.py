@@ -15,6 +15,9 @@ comparison and a run-level bootstrap of the high-vs-low friction difference.
 """
 import os, glob, re, sys, csv, random, collections, statistics as st
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rediscovery import pinned_files  # noqa: E402
+
 ROOT = os.path.expandproject-53('~/.pi/agent/sessions/subagents')
 MUT = {'edit', 'write', 'apply_patch', 'multiedit'}
 VERIFY_RE = re.compile(r'\b(test|pytest|make|build|cargo|go test|npm|node experiment|lean|verify|proof|gate)\b', re.I)
@@ -114,10 +117,33 @@ def muts(turns, lo, hi):
     return s
 
 
+ALIAS = {}
+
+
+def load_aliases():
+    """Load the local working-directory -> pseudonym map (tmp/project-aliases.tsv).
+
+    The published table must not carry the names of the project-09 the corpus came from:
+    worktree paths in this corpus name in-flight CVE identifiers. Aliases are assigned by
+    corpus frequency, so the ranking stays visible and only the name is dropped. The map
+    itself is local and gitignored.
+    """
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        'tmp', 'project-aliases.tsv')
+    if not os.path.exists(path):
+        return
+    with open(path) as fh:
+        for line in fh:
+            if line.startswith('#') or '\t' not in line:
+                continue
+            cwd, alias = line.rstrip('\n').split('\t', 1)
+            ALIAS[cwd] = alias
+
+
 def main():
+    load_aliases()
     rows = []
-    for path in sorted(glob.glob(os.path.join(ROOT, '*.jsonl'))):
-        if os.path.getmtime(path) > __import__('time').time() - 300: continue
+    for path in pinned_files()[0]:
         try: cwd, turns, comps, brief, failed = scan(path)
         except Exception: continue
         if not comps or not turns: continue
@@ -134,7 +160,7 @@ def main():
         errs = sum(1 for t in turns if t['err'])
         fams = {FAMILY_RE.match(k).group(1) for t in turns for nm, k in t['calls'] if nm in ('bash', 'shell') and FAMILY_RE.match(k)}
         rep_fail = sum(v - 1 for v in failed.values() if v > 1)
-        row = dict(run=os.path.basename(path), cwd=cwd or '?', comps=len(comps), turns=len(turns),
+        row = dict(run=os.path.basename(path), cwd=ALIAS.get(cwd, 'project-other'), comps=len(comps), turns=len(turns),
                    tools=tools, errors=errs, err_rate=errs / max(tools, 1), rep_failed=rep_fail,
                    families=len(fams), targets=len(targets(turns, 0, len(turns))),
                    verify=sum(t['verify'] for t in turns),

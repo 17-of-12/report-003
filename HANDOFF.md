@@ -5,7 +5,7 @@ State of the study as of 2026-12-02. Read this before running anything, then rea
 
 ## Where the work lives
 
-- Repository: `~/project-09/agent-compaction-study` (local only, **no remote**).
+- Repository: `~/project-09/report-003` (local only, **no remote**).
 - Corpus it reads: `~/.pi/agent/sessions/subagents/*.jsonl`, frozen by
   `MANIFEST.tsv`. Do not read the corpus directly; use `scripts/rediscovery.pinned_files()`
   so the set matches the manifest and drifted files are reported rather than included.
@@ -56,7 +56,7 @@ State of the study as of 2026-12-02. Read this before running anything, then rea
 ## Reproduce and verify
 
 ```
-cd ~/project-09/agent-compaction-study
+cd ~/project-09/report-003
 python3 scripts/aggregate.py            # -> receipts/aggregates.json  (~20 s)
 python3 scripts/h1h2.py                 # -> receipts/h1h2.json        (~10 s)
 python3 scripts/build_measurements.py   # -> data/measurements.json
@@ -65,7 +65,7 @@ python3 scripts/friction.py             # friction / brief-feature associations
 
 cd ~/project-09/project-22
 python3 -c "from research_gate.cli import main; import sys; \
-  sys.argv=['project-22','check','~/project-09/agent-compaction-study']; main()"
+  sys.argv=['project-22','check','~/project-09/report-003']; main()"
 ```
 
 `aggregate.py` and `h1h2.py` rewrite receipts that `data/receipts.json` pins by sha256.

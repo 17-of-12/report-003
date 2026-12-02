@@ -32,9 +32,9 @@
   {
    "id": "r.census",
    "path": "csv/subagent_census.tsv",
-   "sha256": "bd237bb1ab6e7a57b8b760d98225e5d15f0c59d87e658eb00335c39c0a3ccdbb",
+   "sha256": "5ff12a59a46b417f07f96357972c327e75c194df1d29d8264468eaa7153ebe50",
    "kind": "dataset",
-   "note": "one row per subagent run: model, turns, tokens, peak request size, brief length"
+   "note": "one row per subagent run: model id with the serving host stripped, turns, output tokens, compaction records, brief length"
   },
   {
    "id": "r.manifest",
