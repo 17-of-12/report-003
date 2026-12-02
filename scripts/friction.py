@@ -123,7 +123,7 @@ ALIAS = {}
 def load_aliases():
     """Load the local working-directory -> pseudonym map (tmp/project-aliases.tsv).
 
-    The published table must not carry the names of the project-09 the corpus came from:
+    The published table must not carry the names of the projects the corpus came from:
     worktree paths in this corpus name in-flight CVE identifiers. Aliases are assigned by
     corpus frequency, so the ranking stays visible and only the name is dropped. The map
     itself is local and gitignored.

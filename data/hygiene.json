@@ -4,7 +4,7 @@
   "What this publication must not disclose, declared before the tree was scrubbed and",
   "then used to drive the scrub. The corpus is real engineering work from a private",
   "fleet: worktree paths in it name in-flight CVE identifiers, and several files named",
-  "the project-09, hosts and project-53s the corpus came from. Nothing here is a credential; the",
+  "the projects, hosts and users the corpus came from. Nothing here is a credential; the",
   "rule is that the public artifact carries the measurement and not the plumbing."
  ],
  "scan": [
