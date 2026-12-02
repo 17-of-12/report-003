@@ -1,0 +1,20 @@
+{
+ "_doc": [
+  "Turn-matched check of the compaction-count gap on the pinned corpus.",
+  "Single-compaction runs span 58-202 turns; restricting multi-compaction runs to",
+  "that range tests whether the gap is run length."
+ ],
+ "gap_all": 0.1458,
+ "gap_turn_matched": 0.1563,
+ "multi_delta_all": 0.12340255076495812,
+ "multi_delta_turn_matched": 0.1339,
+ "multi_runs_all": 241,
+ "multi_runs_turn_matched": 104,
+ "schema": "agent-compaction-study/compaction-count/1",
+ "single_delta": -0.022415640550651993,
+ "single_runs": 69,
+ "single_turn_range": [
+  58,
+  202
+ ]
+}

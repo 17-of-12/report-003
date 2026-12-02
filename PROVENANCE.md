@@ -21,6 +21,10 @@ as such at the bottom.
    zero at the median. Recorded as untestable here, not as a negative result.
 5. **Compaction-count split.** Effect absent in single-compaction runs (-0.022, n=69),
    present at three or more (0.123, n=241). This also resolved the selection question.
+   Checked against run length on the pinned corpus: restricting the multi-compaction runs
+   to the turn range spanned by the single-compaction runs (58-202 turns, n=104) gives
+   +0.134 against the unrestricted +0.123, so the gap is not run length. Task complexity
+   is not controlled and cannot be with this data.
 6. **Repository separation.** The study moved out of `project-01` after it was pointed
    out that a service repository is the wrong home for research data.
 7. **Publication under project-22.** `gate.json`, `data/`, `paper/main.tex`; every
@@ -51,16 +55,30 @@ Receipts of record: `receipts/aggregates.json` (sha256 `18fdedac…`),
 Two of these were script bugs that produced plausible numbers. They are listed because a
 provenance record that only shows the surviving figures is a press release.
 
-## Not part of this work
+## Related discussions not included in the empirical study
 
-The following have been attributed to this thread in summaries and did not happen here.
-They are named so nobody cites this repository for them:
+Two kinds of provenance are being kept apart here. **Empirical provenance** is what this
+repository can show: commits, receipts with sha256, measurements bound to both. **Intellectual
+provenance** is what was discussed, which is recollected rather than recorded, and which no
+number here rests on.
 
-- a comparison of Qwen Flash-Next and Inkling 2 Mini for long-horizon workloads;
-- a literature review of agent endurance or compaction;
-- clean-room VM experiments — proposed in an earlier discussion, never built;
-- an analysis of a 1,953-turn REPORT-002 failure trajectory;
-- an investigation of progress retention versus knowledge retention.
+The items below are reported by the coordinating conversation as having been discussed there.
+That claim cannot be checked from this repository, and this session saw only excerpts of that
+conversation, so it is recorded as reported and not adopted as fact:
+
+| activity | reported in the coordinating conversation | in this study |
+|---|---|---|
+| Qwen Flash-Next versus Inkling 2 Mini comparison | yes, reported | no |
+| literature review of context compaction | yes, reported | no |
+| clean-room VM experiment | proposed, reported | never conducted |
+| analysis of a 1,953-turn REPORT-002 trajectory | yes, reported | not incorporated |
+| progress retention versus knowledge retention | hypothesis, reported | not formally measured |
+| corpus-wide reacquisition analysis | discussed and reviewed | conducted |
+| pre-registered H1 and H2 | methodology discussed | conducted |
+
+None of the reported discussions produced a number in this repository, and none is cited as
+evidence for one. If intellectual provenance matters to a reader, the honest form is an export
+of that conversation labelled as historical material, next to this file, not a summary of it.
 
 ## The one hypothesis this study does not test
 

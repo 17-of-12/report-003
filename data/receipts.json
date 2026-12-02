@@ -49,6 +49,13 @@
    "sha256": "2619775b68d1699ed6319b606551ef1941c2c9c3b23c73dd03691e00da2cb617",
    "kind": "dataset",
    "note": "H1 and H2 as registered, computed once: per-100-tool-call rates at compaction boundaries vs placebo positions, run-level bootstrap seed 7"
+  },
+  {
+   "id": "r.count_check",
+   "path": "receipts/compaction_count_check.json",
+   "sha256": "c340c1f339877a934a3f70abf30d1084dbf3e9e63927c94f5dc01316d03cee98",
+   "kind": "dataset",
+   "note": "turn-matched check that the compaction-count gap is not run length"
   }
  ]
 }
