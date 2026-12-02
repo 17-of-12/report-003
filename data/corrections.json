@@ -1,44 +1,50 @@
 {
- "schema": "project-22/corrections/1",
+ "schema": "research-gate/corrections/1",
  "_doc": [
-  "Superseded exploratory figures. The first pass over this corpus counted an event as",
-  "usable if its post-window contained any read, without also requiring a full twenty",
-  "turns; that admitted boundaries near the end of a run and pooled 1,344 events. The",
-  "pooling was also done by ad-hoc scripts rather than one aggregation. Both were fixed",
-  "in scripts/aggregate.py, and the figures below must no longer appear as current.",
-  "The earlier ~1,590 event count was an estimate that halved the record count; the",
-  "corpus holds one compaction record per event."
+  "Every figure withdrawn during two rounds of external review, registered as a",
+  "measurement first so the withdrawal is of something that exists. Revisions 1 and 2",
+  "receipts are preserved; nothing was regenerated in place."
  ],
  "corrections": [
   {
-   "id": "x1-usable",
+   "id": "x1-events",
    "withdrawn": [
-    "x.usable_first_pass"
+    "x.events_estimated"
+   ],
+   "replacement": "t.events",
+   "scope": "measurement",
+   "date": "2026-12-02",
+   "reason": "the record count was halved as if each event wrote two records; the pinned corpus holds 2,125"
+  },
+  {
+   "id": "x2-usable",
+   "withdrawn": [
+    "x.usable_1344"
    ],
    "replacement": "e.usable",
    "scope": "measurement",
    "date": "2026-12-01",
-   "reason": "eligibility now also requires a complete twenty-turn window; 1,198 of 2,126 events qualify and 4,941 post-targets are pooled (was 1,344 events and 5,465 targets)"
+   "reason": "eligibility now also requires a complete twenty-turn post-window"
   },
   {
-   "id": "x2-across",
+   "id": "x3-h2-rev1",
    "withdrawn": [
-    "x.across_first_pass"
+    "x.h2_verify_failed_rev1"
    ],
-   "replacement": "w.across",
+   "replacement": "h2.verify_failed",
    "scope": "measurement",
-   "date": "2026-12-01",
-   "reason": "same eligibility fix; one aggregation script now replaces per-analysis pooling (was 0.2575 across and 0.2574 mutation-cleaned)"
+   "date": "2026-12-02",
+   "reason": "revision 1 counted a verification command once per edit and could exceed its denominator; 135 runs did"
   },
   {
-   "id": "x3-events",
+   "id": "x4-h2-rev2",
    "withdrawn": [
-    "x.events_estimated"
+    "x.h2_verify_failed_rev2"
    ],
-   "replacement": "e.total",
+   "replacement": "h2.verify_failed",
    "scope": "measurement",
-   "date": "2026-12-01",
-   "reason": "the record count was halved as if each event wrote two records; the corpus holds one compaction record per event plus one pre-compaction output record, so 2,126 events is the count (was ~1,590)"
+   "date": "2026-12-02",
+   "reason": "revision 2 divided the 40-turn numerator by the 20-turn denominator; 37 runs exceeded their recorded denominator"
   }
  ]
 }

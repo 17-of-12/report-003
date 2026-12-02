@@ -56,6 +56,27 @@
    "sha256": "c340c1f339877a934a3f70abf30d1084dbf3e9e63927c94f5dc01316d03cee98",
    "kind": "dataset",
    "note": "turn-matched check that the compaction-count gap is not run length"
+  },
+  {
+   "id": "r.h1h2_rev3",
+   "path": "receipts/h1h2-rev3.json",
+   "sha256": "30f2099f60ad7f7f53516bc7cbe03c5a0ad903b0bac9d4947fed997c2a72b873",
+   "kind": "dataset",
+   "note": "revision 3 analysis: separate denominators, temporal ordering, three labelled populations"
+  },
+  {
+   "id": "r.model_sensitivity",
+   "path": "receipts/model-sensitivity.json",
+   "sha256": "ff8824aa3ed16bc70f6755768df674e8336685f3ac4fef51671e2697a09462d6",
+   "kind": "dataset",
+   "note": "exploratory: H1 stratified by the deployment that produced the run"
+  },
+  {
+   "id": "r.threshold_check",
+   "path": "receipts/threshold-check.json",
+   "sha256": "2556501057f814fb49ec41dcd7018939596485359da8ef170b8fd46b1cceb44e",
+   "kind": "dataset",
+   "note": "tokensBefore distribution over every boundary in the pinned corpus"
   }
  ]
 }

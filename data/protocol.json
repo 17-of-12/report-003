@@ -1,43 +1,49 @@
 {
- "schema": "project-22/protocol/1",
+ "schema": "research-gate/protocol/1",
  "_doc": [
-  "H1 and H2 as registered in PRE-REGISTRATION.md, committed at 4c703ed8 before",
-  "either measurement existed. Both are public in this repository, so the ordering is",
-  "checkable in the commit graph rather than asserted here. Neither has a measurement",
-  "yet; they are listed because the manuscript refers to them as registered."
+  "H1 and H2 as registered, plus the one operationalisation change made after the",
+  "registration: H2 counts distinct verification commands per window rather than",
+  "verification associations per edit. That change is recorded with",
+  "amended_before_measurement false, so the protocol layer reports it as needing a",
+  "human rather than as a clean pass."
  ],
  "records": [
   {
    "id": "h1",
-   "rule": "An edit without reacquisition is an edit or write in the twenty turns after a boundary whose target was read before the boundary and not read since. Compare its per-100-tool-call rate at compaction boundaries against placebo boundaries in the same runs, matched by run-maturity decile.",
-   "pre_registered_before": "no edit-without-reacquisition rate had been computed and no post-edit correction activity had been counted",
-   "public": true,
-   "date": "2026-12-01",
    "measurements": [
-    "h1.real",
-    "h1.placebo",
-    "h1.diff",
-    "h1.ci_lo",
-    "h1.ci_hi",
-    "h1.stratified"
-   ]
+    "h1.all.strat",
+    "h1.same.strat",
+    "h1.all.ci_lo",
+    "h1.all.ci_hi",
+    "h1.same.ci_lo",
+    "h1.same.ci_hi"
+   ],
+   "rule": "An edit without reacquisition is an edit or write in the twenty turns after a boundary whose target was read before the boundary and not read since. Rate per 100 tool calls in the window, at compaction boundaries against placebo positions, matched by run and by run-maturity decile.",
+   "pre_registered_before": "no reacquisition rate had been computed for edits and no placebo comparison existed",
+   "public": true,
+   "date": "2026-12-01"
   },
   {
    "id": "h2",
-   "rule": "Within forty turns of a boundary, count for each edit target the verification commands run afterwards and their status, the target re-read within twenty turns, the target re-edited within twenty turns, and edit tool errors on that target. Compare per-100-tool-call rates against matched placebo boundaries.",
+   "measurements": [
+    "h2.edit_error",
+    "h2.verify_failed"
+   ],
+   "rule": "Within forty turns of a boundary, count for each edit target the verification commands run afterwards and their status, the target re-read within twenty turns, the target re-edited within twenty turns, and edit tool errors on that target; compare per-100-tool-call rates against matched placebo boundaries.",
    "pre_registered_before": "no post-edit correction rate had been computed",
    "public": true,
-   "date": "2026-12-01",
-   "measurements": [
-    "h2.edit_error.real",
-    "h2.edit_error.placebo",
-    "h2.edit_error.diff",
-    "h2.verify_failed.real",
-    "h2.verify_failed.placebo",
-    "h2.verify_failed.diff",
-    "h2.verify_failed.ci_lo",
-    "h2.verify_failed.ci_hi"
-   ]
+   "date": "2026-12-01"
+  },
+  {
+   "id": "h2-operationalisation",
+   "measurements": [],
+   "rule": "Verification is counted as distinct commands issued after the first edit inside the window, not as edit-verification associations.",
+   "pre_registered_before": "the registration described verification commands for each edit target and did not specify whether a command shared by several edits counts once or once per edit",
+   "public": true,
+   "amended": true,
+   "amended_before_measurement": false,
+   "date": "2026-12-02",
+   "amendment": "counting unit changed from per-edit associations to distinct commands per window, after revision 1 was found to double-count a shared command"
   }
  ]
 }

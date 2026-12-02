@@ -1,93 +1,122 @@
 {
- "schema": "project-22/claims/1",
+ "schema": "research-gate/claims/1",
  "_doc": [
-  "The four assertions the abstract commits to, each bound to the measurements behind",
-  "it and to the rendering that must still carry the sentence. Numbers beyond the",
-  "registered ones in a claim (the bootstrap interval, the excess) are carried by",
-  "further measurements, listed together so the binding is complete."
+  "Each sentence the abstract and results commit to, bound to the measurements behind it.",
+  "The claims layer fails if a sentence disappears from the manuscript, so the text and the",
+  "registry cannot drift apart silently."
  ],
  "claims": [
   {
    "id": "c1-across",
-   "text": "Across a compaction boundary, 0.265 of post-boundary file access repeats an earlier target, against 0.168 in the same runs immediately before the boundary and 0.117 in runs that never compacted.",
+   "text": "Across a compaction boundary, 0.265 of post-boundary target access repeats an earlier target, against 0.168 in the same runs immediately before the boundary and 0.117 in runs that never compacted.",
    "metrics": [
     "w.across",
     "w.prepair",
     "w.baseline"
    ],
-   "context": "1,198 usable boundaries, frozen corpus of 2,452 subagent transcripts, local models",
+   "context": "20-turn windows over the frozen corpus; targets are read paths and search keys",
    "where": [
     "manuscript"
    ]
   },
   {
    "id": "c2-conditioned",
-   "text": "Conditioning on the size of the working set raises rather than lowers the gap: 0.135 excess over what the same working set predicts.",
+   "text": "Conditioning on the size of the working set raises rather than lowers the gap: 0.135 excess over what the same working set predicts, from a reference curve built on 1,991 non-boundary windows.",
    "metrics": [
     "c.excess",
-    "c.observed",
-    "c.expected"
+    "c.curve"
    ],
-   "context": "expectation curve built on 1,991 non-boundary windows",
+   "context": "reference curve built on non-boundary windows from both control populations",
    "where": [
     "manuscript"
    ]
   },
   {
    "id": "c3-bootstrap",
-   "text": "A run-level cluster bootstrap over 409 runs puts the difference at 0.093 with a 95% interval of 0.071 to 0.113.",
+   "text": "A run-level cluster bootstrap over 409 runs puts the difference at 0.093, with an interval of 0.071 to 0.113.",
    "metrics": [
+    "b.runs",
     "b.diff",
     "b.ci_lo",
-    "b.ci_hi",
-    "b.base",
-    "b.across"
+    "b.ci_hi"
    ],
-   "context": "seed 7, 2,000 resamples over runs",
+   "context": "run-level cluster bootstrap, seed 7, 2,000 resamples",
    "where": [
     "manuscript"
    ]
   },
   {
    "id": "c4-count",
-   "text": "Runs that compact exactly once show no elevation at all, while runs that compact three or more times show a mean within-run difference of 0.123.",
+   "text": "Runs that compact exactly once show no elevation (-0.022 mean within-run difference, 69 runs) while runs that compact three or more times show 0.123 (241 runs).",
    "metrics": [
     "k.single",
-    "k.multi",
     "k.single_runs",
+    "k.multi",
     "k.multi_runs"
    ],
-   "context": "69 single-compaction runs, 241 runs with three or more",
+   "context": "runs split by number of compactions; eligibility differs from the primary analysis",
    "where": [
     "manuscript"
    ]
   },
   {
-   "id": "c5-h1-direction",
-   "text": "The first predicted that edits made without a fresh read would increase after a boundary.",
+   "id": "c5-support",
+   "text": "The registered comparison --- boundaries against placebo positions, matched within run and within maturity decile --- is not estimable on this corpus: only 2 of 712 runs supply both arms inside one decile.",
    "metrics": [
-    "h1.real",
-    "h1.placebo",
-    "h1.diff",
-    "h1.ci_lo",
-    "h1.ci_hi"
+    "comp.support",
+    "comp.runs"
    ],
-   "context": "H1 as registered: every compaction boundary against placebo positions in the same runs, 721 runs",
+   "context": "composition of the analysed runs; exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
    "where": [
     "manuscript"
    ]
   },
   {
-   "id": "c6-h2-elevation",
-   "text": "The second found small increases in edit-tool errors (from 0.990 to 1.585) and in failed verification commands (from 1.123 to 2.584).",
+   "id": "c6-h1",
+   "text": "The exploratory comparisons that stand in for it put the first test at -2.164 (95% interval -4.684 to -0.480) across all runs and -2.175 (-4.570 to -0.085) across the 74 runs holding both arms",
    "metrics": [
-    "h2.edit_error.real",
-    "h2.edit_error.placebo",
-    "h2.verify_failed.real",
-    "h2.verify_failed.placebo",
-    "h2.verify_failed.diff"
+    "h1.all.strat",
+    "h1.same.strat",
+    "comp.both"
    ],
-   "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs",
+   "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
+   "where": [
+    "manuscript"
+   ]
+  },
+  {
+   "id": "c7-h2",
+   "text": "In the 74-run comparison population edit errors differ by 0.163 and failed verification commands by -0.158 (95% intervals -0.368 to 0.772 and -0.752 to 0.256).",
+   "metrics": [
+    "h2.edit_error",
+    "h2.verify_failed",
+    "comp.both"
+   ],
+   "context": "exploratory: 712 runs in the frozen corpus; 74 populate both arms; decile-stratified",
+   "where": [
+    "manuscript"
+   ]
+  },
+  {
+   "id": "c8-models",
+   "text": "Of 712 runs with at least one boundary, 667 were produced by the local 27B deployment and 45 by a second, faster local model; 52 and 22 respectively supply both comparison arms.",
+   "metrics": [
+    "m.27.runs",
+    "m.flash.runs"
+   ],
+   "context": "exploratory: runs grouped by the deployment that produced them; 712 runs",
+   "where": [
+    "manuscript"
+   ]
+  },
+  {
+   "id": "c9-threshold",
+   "text": "Recorded boundaries sit mostly in the range 143,974 to 150,127, but 1,215 of the 2,125 recorded events sit below 143,616 (median 116,290), so the configured trigger explains the upper part of the distribution and not every boundary; we report the configuration and the distribution rather than claiming that one determines the other.",
+   "metrics": [
+    "t.events",
+    "t.below"
+   ],
+   "context": "tokensBefore over every boundary in the pinned corpus",
    "where": [
     "manuscript"
    ]

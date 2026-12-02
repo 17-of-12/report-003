@@ -1,0 +1,27 @@
+{
+ "_doc": [
+  "Exploratory, not part of the registration: H1 stratified by the model that produced",
+  "the run, joined from the frozen census. The serving alias cannot establish the",
+  "checkpoint behind it, so this separates the two aliases in the corpus and nothing more."
+ ],
+ "combined_same_run": -2.174644921154559,
+ "models": {
+  "Qwen3.6-27B": {
+   "both_arms": 52,
+   "ci_hi": 0.75197896184824,
+   "ci_lo": -3.4474754644162267,
+   "h1_stratified_same_run": -1.105095474644095,
+   "reps": 500,
+   "runs": 667
+  },
+  "qwen3.8-flash-next": {
+   "both_arms": 22,
+   "ci_hi": 1.1595155898953364,
+   "ci_lo": -18.005654000303803,
+   "h1_stratified_same_run": -5.25771881336954,
+   "reps": 500,
+   "runs": 45
+  }
+ },
+ "schema": "agent-compaction-study/model-sensitivity/1"
+}

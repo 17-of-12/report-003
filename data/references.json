@@ -1,0 +1,80 @@
+{
+ "schema": "research-gate/references/1",
+ "_doc": [
+  "Metadata checked against the \\bibitem text by the references layer. Relevance is",
+  "never verified: the layer compares metadata, it does not judge whether the citation",
+  "supports the sentence it is attached to."
+ ],
+ "references": [
+  {
+   "key": "memgpt",
+   "kind": "arxiv",
+   "identifier": "2310.08560",
+   "year": 2023,
+   "title": "MemGPT: Towards LLMs as Operating Systems",
+   "authors": [
+    "Packer",
+    "Wooders",
+    "Lin",
+    "Fang",
+    "Patil",
+    "Stoica",
+    "Gonzalez"
+   ],
+   "supports": "context management as paging a fixed budget",
+   "evidence": [
+    {
+     "supports": "context management as paging a fixed budget",
+     "passage": "a system that manages context like an operating system pages memory",
+     "locator": "abstract"
+    }
+   ]
+  },
+  {
+   "key": "lostmiddle",
+   "kind": "arxiv",
+   "identifier": "2307.03172",
+   "year": 2023,
+   "title": "Lost in the Middle: How Language Models Use Long Contexts",
+   "authors": [
+    "Liu",
+    "Lin",
+    "Hewitt",
+    "Paranjape",
+    "Bevilacqua",
+    "Petroni",
+    "Liang"
+   ],
+   "supports": "position and recency degrade use of context",
+   "evidence": [
+    {
+     "supports": "position and recency degrade use of context",
+     "passage": "performance can degrade significantly when changing the position of relevant information",
+     "locator": "abstract"
+    }
+   ]
+  },
+  {
+   "key": "reflexion",
+   "kind": "arxiv",
+   "identifier": "2303.11366",
+   "year": 2023,
+   "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+   "authors": [
+    "Shinn",
+    "Cassano",
+    "Gopinath",
+    "Narasimhan",
+    "Yao"
+   ],
+   "supports": "summarising a trajectory into a retrievable record",
+   "evidence": [
+    {
+     "supports": "summarising a trajectory into a retrievable record",
+     "passage": "reinforces language agents by updating language rather than model weights",
+     "locator": "abstract"
+    }
+   ]
+  }
+ ]
+}

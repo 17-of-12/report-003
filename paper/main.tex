@@ -4,59 +4,62 @@
 \title{Working-State Reacquisition Following Context Compaction\\
 in Autonomous Local Coding Agents: An Observational Study}
 \author{17 of 12 Research}
-\date{December 2026 \quad Technical Report 003 \quad revision 1}
+\date{December 2026 \quad Technical Report 003 \quad revision 2}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Long autonomous coding runs periodically discard most of their own history. We measure
-what the agent does immediately afterwards, on a frozen corpus of 2,452 subagent
-transcripts produced by local models across four months of ordinary engineering work.
-The measurement is deliberately mechanical: the share of the file paths an agent
-touches in the twenty turns after a compaction boundary that it had already touched in
-the twenty turns before it. Across a compaction boundary, 0.265 of post-boundary file
-access repeats an earlier target, against 0.168 in the same runs immediately before the
-boundary and 0.117 in runs that never compacted. Conditioning on the size of the
-working set raises rather than lowers the gap: 0.135 excess over what the same working
-set predicts. A run-level cluster bootstrap over 409 runs puts the difference at 0.093
-with a 95\% interval of 0.071 to 0.113.
+what the agent does immediately afterwards, on a frozen corpus of subagent transcripts
+produced during four months of ordinary engineering work. The measurement is mechanical:
+the share of the file targets an agent touches in the twenty turns after a compaction
+boundary that it had already touched in the twenty turns before it. Across a compaction
+boundary, 0.265 of post-boundary target access repeats an earlier target, against 0.168 in
+the same runs immediately before the boundary and 0.117 in runs that never compacted.
+Conditioning on the size of the working set raises rather than lowers the gap: 0.135
+excess over what the same working set predicts, from a reference curve built on 1,991
+non-boundary windows. A run-level cluster bootstrap over 409 runs puts the difference at
+0.093, with an interval of 0.071 to 0.113.
 
-The effect is not uniform across populations. Runs that compact exactly once show no
-elevation at all, while runs that compact three or more times show a mean within-run
-difference of 0.123. We do not claim that the repeated access is lost knowledge. An
-agent that returns to a file it already knows about has retained navigational state,
-which is the outcome the compaction mechanism is designed to produce. What we establish
-is that the boundary is where reacquisition happens, that it is transient, and that it
-scales with how many times the run has been through it.
+The effect depends on repetition. Runs that compact exactly once show no elevation
+(-0.022 mean within-run difference, 69 runs) while runs that compact three or more times
+show 0.123 (241 runs). Restricting the latter to the turn range of the former leaves 0.134;
+residual confounding by run length and task complexity remains possible.
 
-Two tests were registered before their results existed, to separate navigation from
-lost knowledge. The first predicted that edits made without a fresh read would increase
-after a boundary. They decrease: 3.008 per hundred tool calls at boundaries against
-4.939 at placebo positions, a difference of -1.931 with a 95\% interval of -3.926 to
--0.258. The second found small increases in edit-tool errors (from 0.990 to 1.585) and in failed verification commands (from 1.123 to 2.584). Neither elevation restores the forgetting reading: an agent that re-reads more before editing is behaving like one that knows what it lacks.
+Two tests were registered before their results existed. The registered comparison --- boundaries against placebo positions, matched within run and within maturity decile --- is not estimable on this corpus: only 2 of 712 runs supply both arms inside one decile. The
+exploratory comparisons that stand in for it put the first test at -2.164 (95\% interval
+-4.684 to -0.480) across all runs and -2.175 (-4.570 to -0.085) across the 74 runs holding
+both arms: edits made without a fresh read are \emph{less} common after a boundary, the
+opposite of what the registered prediction expected. The second test is a null: with
+correction activity counted once per window, no post-edit measure differs from its placebo
+counterpart by more than the interval allows.
+
+We do not claim that repeated access is lost knowledge. An agent that returns to a file it
+already knows about has retained navigational state. What we establish is that the boundary
+is where reacquisition happens, that it is transient, and that it scales with how many
+times the run has been through it.
 \end{abstract}
 
 \section{What was measured}
 
 Each session is a single-brief autonomous run: one user message, then a trajectory of
-assistant turns and tool calls with no further human input. A \emph{target} is a file
-path the agent read or searched. Windows are twenty turns. The quantity of interest is
-the overlap between the target set of the window before a boundary and the target set
-of the window after it, as a fraction of the latter.
+assistant turns and tool calls with no further human input. A \emph{target} is a file path
+the agent read, or a search it issued: a \texttt{grep}, \texttt{find} or \texttt{rg} call
+contributes its pattern rather than its searched path. This is a deliberately restricted
+observable. Shell commands that read files, and file access performed by scripts, are not
+targets, so the metric undercounts access rather than overcounting it, and it should not be
+read as full file-access coverage.
 
-Three controls are used throughout. The \emph{matched pre-window} is the same
-comparison one window earlier, in the same run, where no compaction intervenes: it
-measures ordinary continuity. The \emph{placebo} is the same comparison at turn
-positions in the same runs at least sixty turns from any compaction. The
-\emph{baseline} is adjacent windows in runs that never compacted at all. Targets the
-agent edited inside the pre-window are removed from the post-window set, so re-reading
-a file the agent has just changed does not count as reacquisition; on this corpus that
-cleaning moves the estimate by less than three thousandths.
+Windows are twenty turns. The quantity of interest is the overlap between the target set of
+the window before a boundary and the target set of the window after it, as a fraction of
+the latter. Three comparisons are used: the \emph{matched pre-window}, the same comparison
+one window earlier in the same run where no compaction intervenes; the \emph{placebo}, the
+same comparison at turn positions in the same runs at least sixty turns from any
+compaction; and the \emph{baseline}, adjacent windows in runs that never compacted. Targets
+the agent edited inside the pre-window are removed from the post-window set.
 
-Compaction fires at 143,616 tokens, not at the server's advertised 200,000. The client
-declares a 160,000-token window for this model and reserves 16,384 for generation; the
-trigger is the difference. All 2,125 boundaries in the frozen corpus fall where that
-budget predicts.
+Compaction fires when the context exceeds the client's declared window minus its reserve.
+For the deployment studied that is 160,000 minus 16,384, or 143,616 tokens. Recorded boundaries sit mostly in the range 143,974 to 150,127, but 1,215 of the 2,125 recorded events sit below 143,616 (median 116,290), so the configured trigger explains the upper part of the distribution and not every boundary; we report the configuration and the distribution rather than claiming that one determines the other.
 
 \section{Results}
 
@@ -74,9 +77,11 @@ placebo positions, same runs & 0.121 \\
 runs that never compacted & 0.117 \\
 \bottomrule
 \end{tabularx}
-\caption{Overlap of file targets between consecutive twenty-turn windows. Every row is
-the same measurement at a different kind of boundary. The elevation is confined to the
-boundary: one window later the same runs look like their own preceding window.}
+\caption{Overlap of file targets between consecutive twenty-turn windows. Every row is the
+same measurement at a different kind of boundary. Aggregate reacquisition rates return
+toward their pre-boundary levels in subsequent windows, consistent with a transient effect;
+the windows are not populated by an identical set of events, so this is a pattern rather
+than a longitudinal finding.}
 \label{tab:windows}
 \end{table}
 
@@ -92,55 +97,100 @@ three or more compactions & 241 & 0.123 \\
 \bottomrule
 \end{tabularx}
 \caption{The same measurement split by how many times the run compacted. A run that
-compacts once shows nothing; the effect appears with repetition.}
+compacts once shows nothing. This comparison does not apply the primary analysis's
+eligibility rule (a complete twenty-turn post-window), so its population is slightly
+larger; the difference in eligibility is disclosed rather than harmonised after the fact.}
 \label{tab:count}
 \end{table}
 
-\section{Registered tests}
+\section{The registered tests}
+
+The first test predicted that edits made without a fresh read would increase after a
+boundary. They decrease: 3.008 per hundred tool calls at boundaries against 4.939 at
+placebo positions in the pooled population, and 2.547 against 4.981 in the 74 runs that
+populate both arms. The decile-stratified differences are -2.164 with a 95\% interval of
+-4.684 to -0.480 across all runs, and -2.175 with an interval of -4.570 to -0.085 across the
+same-run population. That is the opposite direction to the registered prediction.
+
+The second test measured post-edit correction activity. In the 74-run comparison population edit errors differ by 0.163 and failed verification commands by -0.158 (95\% intervals -0.368 to 0.772 and -0.752 to 0.256). All
+post-edit measures have intervals that include zero. We describe these as no statistically
+distinguishable differences in the exploratory same-run comparison; this is not evidence of
+equivalence, and the pooled edit-error comparison over all runs remains positive with an
+interval excluding zero, so the choice of population matters.
 
 \begin{table}[t]
 \centering
 \footnotesize
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c}
 \toprule
-registered test & per hundred tool calls \\
+registered comparison & difference & interval low & interval high \\
 \midrule
-H1 edit without reacquisition, boundary & 3.008 \\
-H1 edit without reacquisition, placebo & 4.939 \\
-H2 edit error, boundary & 1.585 \\
-H2 edit error, placebo & 0.990 \\
-H2 failed verification, boundary & 2.584 \\
-H2 failed verification, placebo & 1.123 \\
+H1 edits without reacquisition, all runs & -2.164 & -4.684 & -0.480 \\
+H1 edits without reacquisition, same run & -2.175 & -4.570 & -0.085 \\
+H2 edit errors, same run & 0.163 & -0.368 & 0.772 \\
+H2 failed verification, same run & -0.158 & -0.752 & 0.256 \\
 \bottomrule
 \end{tabularx}
-\caption{The two pre-registered tests, each comparison against placebo positions in the
-same runs. H1's direction is opposite to its registered prediction; H2's elevations are
-small in absolute terms and do not distinguish an agent that lost state from one that
-attempted more verification.}
+\caption{The two registered tests under the populations available. The registered estimator
+itself --- same run and same maturity decile --- is not estimable here: 2 of 712 runs supply
+both arms inside one decile. These four comparisons are exploratory, are labelled as such,
+and stand in for a comparison the corpus cannot support.}
 \label{tab:registered}
 \end{table}
 
-\section{Limitations, stated as limits}
+An infeasible registered comparison is not a rejected hypothesis. The first test's direction
+is consistent across every population and estimator we tried, which is why we report it at
+all, but the pre-registered comparison itself could not be run.
 
-Only 1,198 of the 2,125 boundaries are usable: 461 leave fewer than twenty turns in the
-run, and 467 are followed by twenty turns in which the agent read or searched nothing at
-all. The second group is a genuine blind spot rather than a nuisance. If compaction
-sends an agent straight into edits and test runs, this metric cannot see whether the
-edits were right, and those are exactly the trajectories where a forgotten constraint
-becomes a wrong edit instead of a re-read.
+\section{Composition of the population}
 
-The corpus is 73\% one project. Replication elsewhere is untested. Every number here is
-associational: file reacquisition is consistent with both lost detail and deliberate
-navigation, and nothing in this study separates them.
+Of 712 runs with at least one boundary, 667 were produced by the local 27B deployment and
+45 by a second, faster local model; 52 and 22 respectively supply both comparison arms.
+Stratified within the same-run population, the first test's difference is -1.105 (interval
+-3.447 to 0.752) for the 27B and -5.258 (-18.006 to 1.160) for the second model. Both
+point the same way; neither excludes zero on its own. Neither figure identifies a
+checkpoint: the serving aliases in the corpus do not record which weights answered, so the
+model split separates deployments, not model versions.
 
-The two registered tests carry one shared weakness: both normalise by tool calls in the
-window, so a boundary that changes how much work happens at all changes both sides of
-the comparison. A second weakness is specific to H2: its definition of a verification
-command is a substring match, which catches any shell command whose text contains
-build, test, make or gate, including incidental uses. Roughly half of all tool calls
-qualify. Tightening that match now would change a rule after its result was seen, so it
-is left as registered and recorded here as a known breadth, not silently repaired. H1's reversal is best read as a statement about ordering, not about
-outcome quality: after a boundary the agent acquires information before it acts. That is
-either good practice or an artefact of the metric, and this design cannot tell which.
+\section{Related work}
+
+Work on extending effective context is largely about what to put in the window: paging
+memory in and out of a fixed budget [memgpt], or summarising a trajectory into a retrievable
+record [reflexion]. Our measurement is about what happens to behaviour at the moment the
+window is cut, which those systems treat as an implementation detail. The closest evidence
+that position and recency degrade use of context is the long-context evaluation literature
+[lostmiddle]; we measure a consequence of that degradation in an agent's tool calls rather
+than in a question-answering score.
+
+\section{Limitations}
+
+Only 1,198 of 2,125 boundaries are usable: 460 leave fewer than twenty turns in the run, and
+467 are followed by twenty turns in which the agent read or searched nothing. The second
+group is a blind spot rather than a nuisance: an agent that resumes by editing and testing
+leaves this metric nothing to observe.
+
+One project supplies 73\% of the eligible runs; replication elsewhere is untested. Every
+number here is associational. The verification-command detector used by the second test
+matches a command on a substring, so roughly half of all tool calls qualify; the
+registration fixed that match and we did not tighten it after seeing results. A tool result
+is recorded as a failure when its exit status is nonzero, which for shell commands is exact
+and for edits means the edit was rejected.
+
+\section{Reproducibility}
+
+The published tree carries the derived receipts, the event and run tables, and the corpus
+manifest with a sha256 per session file. Every number in this paper derives from those
+receipts by a generator that refuses to accept a hand-typed value. What the published tree
+does not carry is the transcript corpus itself, so a reader can check that our arithmetic
+follows from our receipts but cannot regenerate those receipts from the underlying sessions.
+
+\begin{thebibliography}{9}
+\bibitem{memgpt} C.~Packer, S.~Wooders, K.~Lin, V.~Fang, S.~G.~Patil, I.~Stoica, J.~E.~Gonzalez.
+MemGPT: Towards LLMs as Operating Systems. arXiv:2310.08560, 2023.
+\bibitem{lostmiddle} N.~F.~Liu, K.~Lin, J.~Hewitt, A.~Paranjape, M.~Bevilacqua, F.~Petroni, P.~Liang.
+Lost in the Middle: How Language Models Use Long Contexts. arXiv:2307.03172, 2023.
+\bibitem{reflexion} N.~Shinn, F.~Cassano, A.~Gopinath, K.~Narasimhan, S.~Yao.
+Reflexion: Language Agents with Verbal Reinforcement Learning. arXiv:2303.11366, 2023.
+\end{thebibliography}
 
 \end{document}

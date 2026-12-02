@@ -2,13 +2,14 @@
  "schema": "project-22/1",
  "id": "report-003",
  "title": "Working-State Reacquisition Following Context Compaction in Autonomous Local Coding Agents: An Observational Study",
- "revision": 1,
+ "revision": 2,
  "layers": [
   "schema",
   "provenance",
   "measurements",
   "claims",
   "rendering",
+  "references",
   "protocol",
   "corrections",
   "hygiene"
@@ -20,7 +21,8 @@
   "protocol": "data/protocol.json",
   "corrections": "data/corrections.json",
   "renderings": "data/renderings.json",
-  "hygiene": "data/hygiene.json"
+  "hygiene": "data/hygiene.json",
+  "references": "data/references.json"
  },
  "renderings": {
   "manuscript": "paper/main.tex",

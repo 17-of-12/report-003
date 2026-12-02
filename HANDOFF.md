@@ -22,10 +22,13 @@ State of the study as of 2026-12-02. Read this before running anything, then rea
 - Corpus census, compaction-event extraction, the reacquisition metric and its controls.
 - The six method checks (selection, file-set size, mutation cleaning, project dependence,
   placebo boundaries, event accounting).
-- H1 and H2, both pre-registered in `PRE-REGISTRATION.md` (commit 4c703ed8) and run once.
+- H1 and H2, both pre-registered in `PRE-REGISTRATION.md` and run three times: revision 1,
+  revision 2 (after the first review) and revision 3 (after the second). All three receipts
+  are kept; only revision 3's numbers are current.
 - `report-003` publication: `gate.json`, `data/`, `paper/main.tex`, `README.md` as a
   second rendering.
-- Gate result: **157/190 verified, 0 blocking defects, 3 waived, 30 review_required.**
+- Gate result: **210/265 verified, 0 blocking defects, 54 review_required** (exploratory
+  markers and the protocol amendment), 1 unbound readme prose check.
   The 30 review_required items are the exploratory markers on the reacquisition numbers.
   That is the correct report, not a defect: those numbers post-date the pre-registration.
 

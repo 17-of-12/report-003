@@ -1,10 +1,10 @@
 {
- "schema": "project-22/renderings/1",
+ "schema": "research-gate/renderings/1",
  "_doc": [
-  "Cell bindings for the two floats in paper/main.tex. Column 1 carries the row key",
-  "(a window description), column 2 the measured fraction. Every other numeric token",
-  "in the manuscript is prose and is not bound; the prose makes no numeric claim that",
-  "is not a registered measurement or a configuration constant."
+  "Cell bindings for the three floats. Column 1 carries the row key; the remaining",
+  "columns carry one measurement each. Manuscript prose is not prose-bound; the readme",
+  "is, so every number it prints is either a registered rendering or an exemption with",
+  "a reason."
  ],
  "tables": [
   {
@@ -95,56 +95,70 @@
    "label": "tab:registered",
    "rows": [
     {
-     "key": "H1 edit without reacquisition, boundary",
+     "key": "H1 edits without reacquisition, all runs",
      "cells": [
       {
        "col": 2,
-       "metric": "h1.real"
+       "metric": "h1.all.strat"
+      },
+      {
+       "col": 3,
+       "metric": "h1.all.ci_lo"
+      },
+      {
+       "col": 4,
+       "metric": "h1.all.ci_hi"
       }
      ]
     },
     {
-     "key": "H1 edit without reacquisition, placebo",
+     "key": "H1 edits without reacquisition, same run",
      "cells": [
       {
        "col": 2,
-       "metric": "h1.placebo"
+       "metric": "h1.same.strat"
+      },
+      {
+       "col": 3,
+       "metric": "h1.same.ci_lo"
+      },
+      {
+       "col": 4,
+       "metric": "h1.same.ci_hi"
       }
      ]
     },
     {
-     "key": "H2 edit error, boundary",
+     "key": "H2 edit errors, same run",
      "cells": [
       {
        "col": 2,
-       "metric": "h2.edit_error.real"
+       "metric": "h2.edit_error"
+      },
+      {
+       "col": 3,
+       "metric": "h2.edit_error.ci_lo"
+      },
+      {
+       "col": 4,
+       "metric": "h2.edit_error.ci_hi"
       }
      ]
     },
     {
-     "key": "H2 edit error, placebo",
+     "key": "H2 failed verification, same run",
      "cells": [
       {
        "col": 2,
-       "metric": "h2.edit_error.placebo"
-      }
-     ]
-    },
-    {
-     "key": "H2 failed verification, boundary",
-     "cells": [
+       "metric": "h2.verify_failed"
+      },
       {
-       "col": 2,
-       "metric": "h2.verify_failed.real"
-      }
-     ]
-    },
-    {
-     "key": "H2 failed verification, placebo",
-     "cells": [
+       "col": 3,
+       "metric": "h2.verify_failed.ci_lo"
+      },
       {
-       "col": 2,
-       "metric": "h2.verify_failed.placebo"
+       "col": 4,
+       "metric": "h2.verify_failed.ci_hi"
       }
      ]
     }
@@ -157,12 +171,24 @@
    "exempt": [
     {
      "tokens": [
+      "20"
+     ],
+     "why": "the window length in turns, a protocol constant"
+    },
+    {
+     "tokens": [
+      "60"
+     ],
+     "why": "the placebo guard distance in turns, a protocol constant"
+    },
+    {
+     "tokens": [
       "0.265"
      ],
      "metric": "w.across",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -171,7 +197,7 @@
      "metric": "w.prepair",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -180,7 +206,7 @@
      "metric": "w.placebo",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -189,7 +215,7 @@
      "metric": "w.baseline",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -198,7 +224,25 @@
      "metric": "c.excess",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
+    },
+    {
+     "tokens": [
+      "1991"
+     ],
+     "metric": "c.curve",
+     "scale": 1,
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
+    },
+    {
+     "tokens": [
+      "409"
+     ],
+     "metric": "b.runs",
+     "scale": 1,
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -207,7 +251,7 @@
      "metric": "b.diff",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -216,7 +260,7 @@
      "metric": "b.ci_lo",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -225,7 +269,7 @@
      "metric": "b.ci_hi",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -234,7 +278,16 @@
      "metric": "k.single",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
+    },
+    {
+     "tokens": [
+      "69"
+     ],
+     "metric": "k.single_runs",
+     "scale": 1,
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -243,16 +296,7 @@
      "metric": "k.multi",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "result printed rounded to three places"
-    },
-    {
-     "tokens": [
-      "69"
-     ],
-     "metric": "k.single_runs",
-     "scale": 1,
-     "fmt": "%d",
-     "why": "count printed as an integer"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -260,17 +304,17 @@
      ],
      "metric": "k.multi_runs",
      "scale": 1,
-     "fmt": "%d",
-     "why": "count printed as an integer"
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
       "2125"
      ],
-     "metric": "e.total",
+     "metric": "t.events",
      "scale": 1,
-     "fmt": "%d",
-     "why": "count printed as an integer"
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
@@ -278,134 +322,185 @@
      ],
      "metric": "e.usable",
      "scale": 1,
-     "fmt": "%d",
-     "why": "count printed as an integer"
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "927"
+      "460"
      ],
-     "metric": "e.dropped",
+     "metric": "e.drop_end",
      "scale": 1,
-     "fmt": "%d",
-     "why": "count printed as an integer"
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "409"
+      "467"
      ],
-     "metric": "b.runs",
+     "metric": "e.drop_read",
      "scale": 1,
-     "fmt": "%d",
-     "why": "count printed as an integer"
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "20"
+      "2"
      ],
-     "why": "window length in turns, a protocol constant of this study"
+     "metric": "comp.support",
+     "scale": 1,
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "60"
+      "712"
      ],
-     "why": "placebo guard distance in turns, a protocol constant"
+     "metric": "comp.runs",
+     "scale": 1,
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
+    },
+    {
+     "tokens": [
+      "-2.164"
+     ],
+     "metric": "h1.all.strat",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
       "95"
      ],
-     "why": "the confidence level of the bootstrap interval, a protocol constant, not a measured value"
+     "why": "the confidence level of the intervals, a protocol constant"
     },
     {
      "tokens": [
-      "3.008"
+      "-4.684"
      ],
-     "metric": "h1.real",
+     "metric": "h1.all.ci_lo",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "registered test result, printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "4.939"
+      "-0.480"
      ],
-     "metric": "h1.placebo",
+     "metric": "h1.all.ci_hi",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "registered test result, printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "-1.931"
+      "-2.175"
      ],
-     "metric": "h1.diff",
+     "metric": "h1.same.strat",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "registered test result, printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "-3.926"
+      "74"
      ],
-     "metric": "h1.ci_lo",
+     "metric": "comp.both",
      "scale": 1,
-     "fmt": "%.3f",
-     "why": "registered test result, printed rounded to three places"
+     "fmt": "%.0f",
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "-0.258"
+      "-4.570"
      ],
-     "metric": "h1.ci_hi",
+     "metric": "h1.same.ci_lo",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "registered test result, printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "1.585"
+      "-0.085"
      ],
-     "metric": "h2.edit_error.real",
+     "metric": "h1.same.ci_hi",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "registered test result, printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "0.990"
+      "0.163"
      ],
-     "metric": "h2.edit_error.placebo",
+     "metric": "h2.edit_error",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "registered test result, printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "2.584"
+      "-0.368"
      ],
-     "metric": "h2.verify_failed.real",
+     "metric": "h2.edit_error.ci_lo",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "registered test result, printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "1.123"
+      "0.772"
      ],
-     "metric": "h2.verify_failed.placebo",
+     "metric": "h2.edit_error.ci_hi",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "registered test result, printed rounded to three places"
+     "why": "result printed in the readme, verified against the registry"
     },
     {
      "tokens": [
-      "-2.180"
+      "-0.158"
      ],
-     "metric": "h1.stratified",
+     "metric": "h2.verify_failed",
      "scale": 1,
      "fmt": "%.3f",
-     "why": "decile-stratified H1 estimate; the same registered comparison, weighted by maturity decile"
+     "why": "result printed in the readme, verified against the registry"
+    },
+    {
+     "tokens": [
+      "-0.752"
+     ],
+     "metric": "h2.verify_failed.ci_lo",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed in the readme, verified against the registry"
+    },
+    {
+     "tokens": [
+      "0.256"
+     ],
+     "metric": "h2.verify_failed.ci_hi",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "result printed in the readme, verified against the registry"
+    },
+    {
+     "tokens": [
+      "1"
+     ],
+     "why": "report and revision numbering (revision 1, H1, H2): identifiers, not quantities"
+    },
+    {
+     "tokens": [
+      "40"
+     ],
+     "why": "the H2 window length in turns, a protocol constant"
+    },
+    {
+     "tokens": [
+      "3"
+     ],
+     "why": "revision numbering: an identifier, not a quantity"
     }
    ]
   }

@@ -1,0 +1,16 @@
+{
+ "_doc": [
+  "Distribution of tokensBefore over every compaction event in the pinned corpus.",
+  "The client compacts when context exceeds contextWindow (160000) minus reserveTokens (16384)."
+ ],
+ "above_threshold": 910,
+ "below_threshold": 1215,
+ "events": 2125,
+ "max": 189726,
+ "median": 116290,
+ "min": 79517,
+ "p10": 104024,
+ "p90": 147711,
+ "schema": "agent-compaction-study/threshold/1",
+ "threshold": 143616
+}

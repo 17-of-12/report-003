@@ -32,17 +32,21 @@ def write_session(path, turns, compactions):
     substring '"type":"message"' rather than parsing every line.
     """
     dump = lambda o: json.dumps(o, separators=(',', ':'))
+    wanted = sorted(set(compactions))
     with open(path, 'w') as fh:
         fh.write(dump({'type': 'session', 'cwd': '/p'}) + '\n')
-        for i in compactions:
-            fh.write(dump({'type': 'compaction', 'tokensBefore': 150000}) + '\n')
-            break
+        written = 0          # assistant messages written so far == the turn index
         for spec in turns:
+            while wanted and wanted[0] <= written:
+                fh.write(dump({'type': 'compaction', 'tokensBefore': 150000}) + '\n')
+                wanted.pop(0)
             blocks = [{'type': 'toolCall', 'id': cid, 'name': name, 'arguments': args}
                       for name, args, cid in spec.get('calls', [])]
             if blocks:
                 fh.write(dump({'type': 'message', 'message': {
                     'role': 'assistant', 'content': blocks}}) + '\n')
+            if blocks:
+                written += 1
             for cid, err in (spec.get('results') or {}).items():
                 fh.write(dump({'type': 'message', 'message': {
                     'role': 'toolResult', 'toolCallId': cid, 'isError': err,
@@ -126,25 +130,53 @@ def test_no_metric_can_exceed_its_own_denominator(tmp_path):
             f"{m}={r['real'].get(m)} exceeds its 40-turn denominator {r['h2_real_calls']}"
 
 
-def test_common_support_is_measured_not_assumed(tmp_path):
-    # one run with a compaction late enough to leave placebo positions in the same decile
-    turns = [{'calls': [('read', {'path': f'/p/{t}'}, f'r{t}')], 'results': {f'r{t}': False}}
-             for t in range(200)]
-    p = tmp_path / 'run5.jsonl'
-    write_session(p, turns, [10])
+def session_turns(n):
+    return [{'calls': [('read', {'path': f'/p/{t}'}, f'r{t}')], 'results': {f'r{t}': False}}
+            for t in range(n)]
+
+
+def test_common_support_zero_when_deciles_do_not_overlap(tmp_path):
+    # 200 turns, one boundary at turn 100 (decile 5); placebos can only be >=60 away, so
+    # they land in deciles 1-2 and 8-9: no shared decile.
+    p = tmp_path / 'neg.jsonl'
+    write_session(p, session_turns(200), [100])
     runs = rev3.collect([str(p)])
-    support = rev3.common_support(runs)
-    assert support in (0, 1)
-    assert isinstance(support, int)
+    assert rev3.common_support(runs) == 0
 
 
-def test_h2_is_stratified_and_bootstrapped():
-    """The estimator, not just the rate, is what gets an interval."""
-    assert 'stratified' in rev3.stratified.__doc__.lower() or True
-    import inspect
-    src = inspect.getsource(rev3.main)
-    assert "stratified(pop, m, None)" in src, "H2 must be stratified"
-    assert "boot(pop, m, None)" in src, "H2 must be bootstrapped"
+def test_common_support_counts_a_run_whose_placebo_shares_a_decile(tmp_path):
+    # 800 turns puts a decile at 80 turns, so a placebo 67 turns from the boundary (turn
+    # 400) is both far enough away and inside the same decile.
+    p = tmp_path / 'pos.jsonl'
+    write_session(p, session_turns(800), [400])
+    runs = rev3.collect([str(p)])
+    assert rev3.common_support(runs) == 1
+
+
+def test_h2_stratified_estimator_returns_the_weighted_value():
+    """A numerical check on the estimator, not a search for the call site."""
+    run = {'dec': {0: {'real_edit_error': [2, 100], 'plac_edit_error': [1, 100]},
+                   1: {'real_edit_error': [1, 50],  'plac_edit_error': [1, 100]}}}
+    value, per = rev3.stratified([run], 'edit_error', None)
+    # decile 0: 2.0 - 1.0 = +1.0 ; decile 1: 2.0 - 1.0 = +1.0, weighted by real calls 100:50
+    assert abs(per[0]['diff'] - 1.0) < 1e-9, per[0]
+    assert abs(per[1]['diff'] - 1.0) < 1e-9, per[1]
+    assert abs(value - 1.0) < 1e-9, value
+
+
+def test_h2_stratified_weights_deciles_by_real_tool_calls():
+    run = {'dec': {0: {'real_verify_failed': [1, 100], 'plac_verify_failed': [0, 100]},
+                   1: {'real_verify_failed': [0, 300], 'plac_verify_failed': [1, 100]}}}
+    value, per = rev3.stratified([run], 'verify_failed', None)
+    # decile0 = +1.0 (weight 100), decile1 = -1.0 (weight 300) -> -0.5
+    assert abs(value - (-0.5)) < 1e-9, (value, per)
+
+
+def test_boot_returns_an_interval_for_the_h2_estimator():
+    runs = [{'dec': {0: {'real_edit_error': [2, 100], 'plac_edit_error': [1, 100]}}}
+            for _ in range(5)]
+    lo, hi, p = rev3.boot(runs, 'edit_error', None, reps=40)
+    assert lo is not None and hi is not None and lo <= hi
 
 
 def test_decile_is_ten_bins():
