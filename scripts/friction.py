@@ -18,7 +18,7 @@ import os, glob, re, sys, csv, random, collections, statistics as st
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rediscovery import pinned_files  # noqa: E402
 
-ROOT = os.path.expandproject-53('~/.pi/agent/sessions/subagents')
+ROOT = os.path.expanduser('~/.pi/agent/sessions/subagents')
 MUT = {'edit', 'write', 'apply_patch', 'multiedit'}
 VERIFY_RE = re.compile(r'\b(test|pytest|make|build|cargo|go test|npm|node experiment|lean|verify|proof|gate)\b', re.I)
 FAMILY_RE = re.compile(r'^\s*(?:cd\s+\S+\s*&&\s*)?([a-z0-9_./-]+)')
@@ -65,7 +65,7 @@ def scan(path):
             except Exception: continue
             m = rec.get('message') or {}
             r = m.get('role')
-            if r == 'project-53' and brief is None:
+            if r == 'user' and brief is None:
                 c = m.get('content')
                 brief = c if isinstance(c, str) else __import__('json').dumps(c)
                 continue

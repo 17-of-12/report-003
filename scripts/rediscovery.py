@@ -17,7 +17,7 @@ _OUT = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__
 _os.makedirs(_OUT, exist_ok=True)
 import json, os, glob, sys, collections, re
 
-ROOT = os.path.expandproject-53('~/.pi/agent/sessions/subagents')
+ROOT = os.path.expanduser('~/.pi/agent/sessions/subagents')
 
 def pinned_files(verify=True):
     """Corpus as frozen in MANIFEST.tsv: every non-volatile file whose sha256 still matches.
@@ -60,7 +60,7 @@ def norm_path(p, cwd):
     if not p:
         return None
     if p.startswith('~'):
-        p = os.path.expandproject-53(p)
+        p = os.path.expanduser(p)
     if not p.startswith('/'):
         p = os.path.join(cwd or '', p)
     return os.path.normpath(p)

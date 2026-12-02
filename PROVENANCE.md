@@ -47,6 +47,15 @@ ones that ever left this host; earlier hashes quoted in conversation are dead.
 Receipts of record: `receipts/aggregates.json` (sha256 `18fdedac…`),
 `receipts/h1h2.json` (sha256 `2619775b…`).
 
+## One defect in the scrub itself
+
+The pre-publication scrub replaced project basenames wherever they appeared, which also
+rewrote the English word "user": `os.path.expanduser` became `os.path.expandproject-53`
+and a paper sentence lost its noun. Two published commits carry that. The rule is now
+full paths plus an explicit name list, the working tree is repaired, and re-running
+`aggregate.py` on the repaired scripts reproduces the receipt byte for byte
+(`18fdedac…`), which is what proves the repair did not change a number.
+
 ## Statements retracted in this work, and what replaced them
 
 | retracted | replacement | why |

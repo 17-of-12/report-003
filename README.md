@@ -14,7 +14,7 @@ measurements layer failing.
 ## What was measured
 
 The corpus is every subagent session transcript on this host, frozen by sha256 in
-`MANIFEST.tsv`. Each run is a single-brief autonomous trajectory: one project-53 message,
+`MANIFEST.tsv`. Each run is a single-brief autonomous trajectory: one user message,
 then assistant turns and tool calls until the run ends. Runs are included regardless of
 project, model, or outcome.
 

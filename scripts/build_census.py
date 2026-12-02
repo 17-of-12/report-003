@@ -49,7 +49,7 @@ def main():
                     turns += 1
                     models[m.get('model') or '<none>'] += 1
                     outs += int((m.get('usage') or {}).get('output') or 0)
-                elif m.get('role') == 'project-53' and not brief:
+                elif m.get('role') == 'user' and not brief:
                     c = m.get('content')
                     brief = len(c if isinstance(c, str) else json.dumps(c))
             elif '"type":"compaction"' in line:
