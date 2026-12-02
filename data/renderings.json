@@ -89,6 +89,66 @@
      ]
     }
    ]
+  },
+  {
+   "rendering": "manuscript",
+   "label": "tab:registered",
+   "rows": [
+    {
+     "key": "H1 edit without reacquisition, boundary",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "h1.real"
+      }
+     ]
+    },
+    {
+     "key": "H1 edit without reacquisition, placebo",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "h1.placebo"
+      }
+     ]
+    },
+    {
+     "key": "H2 edit error, boundary",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "h2.edit_error.real"
+      }
+     ]
+    },
+    {
+     "key": "H2 edit error, placebo",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "h2.edit_error.placebo"
+      }
+     ]
+    },
+    {
+     "key": "H2 failed verification, boundary",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "h2.verify_failed.real"
+      }
+     ]
+    },
+    {
+     "key": "H2 failed verification, placebo",
+     "cells": [
+      {
+       "col": 2,
+       "metric": "h2.verify_failed.placebo"
+      }
+     ]
+    }
+   ]
   }
  ],
  "readme": [
@@ -256,6 +316,87 @@
       "95"
      ],
      "why": "the confidence level of the bootstrap interval, a protocol constant, not a measured value"
+    },
+    {
+     "tokens": [
+      "2.858"
+     ],
+     "metric": "h1.real",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "registered test result, printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "4.939"
+     ],
+     "metric": "h1.placebo",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "registered test result, printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "-2.081"
+     ],
+     "metric": "h1.diff",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "registered test result, printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "-4.049"
+     ],
+     "metric": "h1.ci_lo",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "registered test result, printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "-0.375"
+     ],
+     "metric": "h1.ci_hi",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "registered test result, printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "1.506"
+     ],
+     "metric": "h2.edit_error.real",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "registered test result, printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "0.990"
+     ],
+     "metric": "h2.edit_error.placebo",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "registered test result, printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "2.452"
+     ],
+     "metric": "h2.verify_failed.real",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "registered test result, printed rounded to three places"
+    },
+    {
+     "tokens": [
+      "1.123"
+     ],
+     "metric": "h2.verify_failed.placebo",
+     "scale": 1,
+     "fmt": "%.3f",
+     "why": "registered test result, printed rounded to three places"
     }
    ]
   }

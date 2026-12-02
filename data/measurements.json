@@ -382,6 +382,229 @@
    ]
   },
   {
+   "block": "h1",
+   "title": "H1 edit without reacquisition",
+   "receipt": "r.h1h2",
+   "raw": {
+    "h1": {
+     "ci_hi": -0.3749744286155763,
+     "ci_lo": -4.048670097813145,
+     "diff": -2.081284971127138,
+     "p_le_zero": 0.992,
+     "placebo_calls": 5689,
+     "placebo_hits": 281,
+     "placebo_rate": 4.939356653190368,
+     "real_calls": 36913,
+     "real_hits": 1055,
+     "real_rate": 2.8580716820632297
+    },
+    "runs": 721
+   },
+   "numbers": [
+    {
+     "id": "h1.real",
+     "value": 2.8580716820632297,
+     "derivation": "raw.h1.real_hits / raw.h1.real_calls * 100",
+     "renders": [
+      "2.858"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H1 as registered: every compaction boundary against placebo positions in the same runs, 721 runs"
+    },
+    {
+     "id": "h1.placebo",
+     "value": 4.939356653190368,
+     "derivation": "raw.h1.placebo_hits / raw.h1.placebo_calls * 100",
+     "renders": [
+      "4.939"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H1 as registered: every compaction boundary against placebo positions in the same runs, 721 runs"
+    },
+    {
+     "id": "h1.diff",
+     "value": -2.081284971127138,
+     "derivation": "raw.h1.diff",
+     "renders": [
+      "-2.081"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H1 as registered: every compaction boundary against placebo positions in the same runs, 721 runs"
+    },
+    {
+     "id": "h1.ci_lo",
+     "value": -4.048670097813145,
+     "derivation": "raw.h1.ci_lo",
+     "renders": [
+      "-4.049"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H1 as registered: every compaction boundary against placebo positions in the same runs, 721 runs"
+    },
+    {
+     "id": "h1.ci_hi",
+     "value": -0.3749744286155763,
+     "derivation": "raw.h1.ci_hi",
+     "renders": [
+      "-0.375"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H1 as registered: every compaction boundary against placebo positions in the same runs, 721 runs"
+    }
+   ]
+  },
+  {
+   "block": "h2",
+   "title": "H2 post-edit correction activity",
+   "receipt": "r.h1h2",
+   "raw": {
+    "edit_error": {
+     "ci_hi": 0.9593985652659305,
+     "ci_lo": 0.07931715212694246,
+     "diff": 0.5156313888505136,
+     "p_le_zero": 0.0115,
+     "placebo": 112,
+     "placebo_calls": 11311,
+     "placebo_rate": 0.9901865440721421,
+     "real": 1034,
+     "real_calls": 68667,
+     "real_rate": 1.5058179329226558
+    },
+    "verify_failed": {
+     "ci_hi": 2.073698944743161,
+     "ci_lo": 0.457858780572022,
+     "diff": 1.3296144661699596,
+     "p_le_zero": 0.004,
+     "placebo": 127,
+     "placebo_calls": 11311,
+     "placebo_rate": 1.1228008133675182,
+     "real": 1684,
+     "real_calls": 68667,
+     "real_rate": 2.452415279537478
+    },
+    "reread": {
+     "ci_hi": 1.3180659191663096,
+     "ci_lo": -0.7773570349483414,
+     "diff": 0.34084675914000173,
+     "p_le_zero": 0.2485,
+     "placebo": 197,
+     "placebo_calls": 11311,
+     "placebo_rate": 1.7416674034126072,
+     "real": 1430,
+     "real_calls": 68667,
+     "real_rate": 2.082514162552609
+    },
+    "reedit": {
+     "ci_hi": 1.4248950864936862,
+     "ci_lo": -3.1898893683294975,
+     "diff": -0.6830414134700789,
+     "p_le_zero": 0.726,
+     "placebo": 777,
+     "placebo_calls": 11311,
+     "placebo_rate": 6.869419149500486,
+     "real": 4248,
+     "real_calls": 68667,
+     "real_rate": 6.1863777360304075
+    },
+    "runs": 721
+   },
+   "numbers": [
+    {
+     "id": "h2.edit_error.real",
+     "value": 1.5058179329226558,
+     "derivation": "raw.edit_error.real_rate",
+     "renders": [
+      "1.506"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs"
+    },
+    {
+     "id": "h2.edit_error.placebo",
+     "value": 0.9901865440721421,
+     "derivation": "raw.edit_error.placebo_rate",
+     "renders": [
+      "0.990"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs"
+    },
+    {
+     "id": "h2.edit_error.diff",
+     "value": 0.5156313888505136,
+     "derivation": "raw.edit_error.diff",
+     "renders": [
+      "0.516"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs"
+    },
+    {
+     "id": "h2.verify_failed.real",
+     "value": 2.452415279537478,
+     "derivation": "raw.verify_failed.real_rate",
+     "renders": [
+      "2.452"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs"
+    },
+    {
+     "id": "h2.verify_failed.placebo",
+     "value": 1.1228008133675182,
+     "derivation": "raw.verify_failed.placebo_rate",
+     "renders": [
+      "1.123"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs"
+    },
+    {
+     "id": "h2.verify_failed.diff",
+     "value": 1.3296144661699596,
+     "derivation": "raw.verify_failed.diff",
+     "renders": [
+      "1.330"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs"
+    },
+    {
+     "id": "h2.verify_failed.ci_lo",
+     "value": 0.457858780572022,
+     "derivation": "raw.verify_failed.ci_lo",
+     "renders": [
+      "0.458"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs"
+    },
+    {
+     "id": "h2.verify_failed.ci_hi",
+     "value": 2.073698944743161,
+     "derivation": "raw.verify_failed.ci_hi",
+     "renders": [
+      "2.074"
+     ],
+     "receipt": "r.h1h2",
+     "unit": "per 100 tool calls",
+     "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs"
+    }
+   ]
+  },
+  {
    "block": "superseded",
    "title": "Withdrawn first-pass figures",
    "receipt": "r.aggregates",

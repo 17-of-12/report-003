@@ -28,6 +28,12 @@ agent that returns to a file it already knows about has retained navigational st
 which is the outcome the compaction mechanism is designed to produce. What we establish
 is that the boundary is where reacquisition happens, that it is transient, and that it
 scales with how many times the run has been through it.
+
+Two tests were registered before their results existed, to separate navigation from
+lost knowledge. The first predicted that edits made without a fresh read would increase
+after a boundary. They decrease: 2.858 per hundred tool calls at boundaries against
+4.939 at placebo positions, a difference of -2.081 with a 95\% interval of -4.049 to
+-0.375. The second found small increases in edit-tool errors (from 0.990 to 1.506) and in failed verification commands (from 1.123 to 2.452). Neither elevation restores the forgetting reading: an agent that re-reads more before editing is behaving like one that knows what it lacks.
 \end{abstract}
 
 \section{What was measured}
@@ -90,6 +96,30 @@ compacts once shows nothing; the effect appears with repetition.}
 \label{tab:count}
 \end{table}
 
+\section{Registered tests}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c}
+\toprule
+registered test & per hundred tool calls \\
+\midrule
+H1 edit without reacquisition, boundary & 2.858 \\
+H1 edit without reacquisition, placebo & 4.939 \\
+H2 edit error, boundary & 1.506 \\
+H2 edit error, placebo & 0.990 \\
+H2 failed verification, boundary & 2.452 \\
+H2 failed verification, placebo & 1.123 \\
+\bottomrule
+\end{tabularx}
+\caption{The two pre-registered tests, each comparison against placebo positions in the
+same runs. H1's direction is opposite to its registered prediction; H2's elevations are
+small in absolute terms and do not distinguish an agent that lost state from one that
+attempted more verification.}
+\label{tab:registered}
+\end{table}
+
 \section{Limitations, stated as limits}
 
 Only 1,198 of the 2,126 boundaries are usable: 461 leave fewer than twenty turns in the
@@ -103,8 +133,10 @@ The corpus is 73\% one project. Replication elsewhere is untested. Every number 
 associational: file reacquisition is consistent with both lost detail and deliberate
 navigation, and nothing in this study separates them.
 
-Two hypotheses about the discriminating measurement, edit without reacquisition and
-post-edit correction activity, were registered in this repository before their results
-existed and are not reported here.
+The two registered tests carry one shared weakness: both normalise by tool calls in the
+window, so a boundary that changes how much work happens at all changes both sides of
+the comparison. H1's reversal is best read as a statement about ordering, not about
+outcome quality: after a boundary the agent acquires information before it acts. That is
+either good practice or an artefact of the metric, and this design cannot tell which.
 
 \end{document}

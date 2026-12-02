@@ -58,9 +58,24 @@ deliberate navigation, which would be a favourable outcome. Nothing here measure
 correctness, completion, or task quality. The friction analysis is not reported as a
 null result because the corpus has almost no variance in realized friction to test.
 
-Two discriminating hypotheses (edit without reacquisition, post-edit correction
-activity) are registered in `PRE-REGISTRATION.md` and in `data/protocol.json`; neither
-has been measured.
+## Registered tests
+
+Two tests were fixed before their results existed (`PRE-REGISTRATION.md`,
+`data/protocol.json`) and run once on the frozen corpus.
+
+H1 predicted that edits made without a fresh read would rise after a boundary. They
+fall instead: 2.858 per hundred tool calls at boundaries against 4.939 at placebo
+positions, difference -2.081, interval -4.049 to -0.375. That is the opposite direction
+to the registered prediction, and it is consistent with the reacquisition result rather
+than in tension with it: after a boundary the agent reads before it acts.
+
+H2 measured post-edit correction activity. Edit-tool errors rise from 0.990 to 1.506 per
+hundred tool calls and failed verification commands from 1.123 to 2.452. Both are small
+in absolute terms and neither distinguishes an agent that lost detail from one that
+simply attempted more verification.
+
+Both normalise by tool calls in the window, which is the shared weakness: anything that
+changes how much work happens after a boundary moves both sides of the comparison.
 
 ## Layout
 

@@ -61,6 +61,36 @@
    "where": [
     "manuscript"
    ]
+  },
+  {
+   "id": "c5-h1-direction",
+   "text": "The first predicted that edits made without a fresh read would increase after a boundary.",
+   "metrics": [
+    "h1.real",
+    "h1.placebo",
+    "h1.diff",
+    "h1.ci_lo",
+    "h1.ci_hi"
+   ],
+   "context": "H1 as registered: every compaction boundary against placebo positions in the same runs, 721 runs",
+   "where": [
+    "manuscript"
+   ]
+  },
+  {
+   "id": "c6-h2-elevation",
+   "text": "The second found small increases in edit-tool errors (from 0.990 to 1.506) and in failed verification commands (from 1.123 to 2.452).",
+   "metrics": [
+    "h2.edit_error.real",
+    "h2.edit_error.placebo",
+    "h2.verify_failed.real",
+    "h2.verify_failed.placebo",
+    "h2.verify_failed.diff"
+   ],
+   "context": "H2 as registered: post-edit correction activity per 100 tool calls, 721 runs",
+   "where": [
+    "manuscript"
+   ]
   }
  ]
 }
