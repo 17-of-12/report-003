@@ -17,8 +17,18 @@ jobs:
           python-version: "3.12"
       - name: Install research-gate
         run: python -m pip install --upgrade pip "research-gate @ git+https://github.com/17-of-12/research-gate@main"
-      - name: The publication's own number checks still reproduce
-        run: python bin/check_numbers.py
+      # build_registries.py regenerates the measurement registry from the receipts and has no
+      # --check mode, so drift is detected the way the file itself allows: regenerate, then
+      # require that the tree did not change. A registry edited by hand and not regenerated
+      # fails here before the gate ever sees it.
+      - name: The registries regenerate without changing the tree
+        run: |
+          python scripts/build_registries.py
+          if ! git diff --quiet; then
+            echo "::error::regenerating the registries changed tracked files; the committed registry is not what the receipts produce"
+            git diff --stat
+            exit 1
+          fi
       - name: The evidence chain is intact
         run: research-gate check .
       - name: What a reader still has to judge

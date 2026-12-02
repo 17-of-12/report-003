@@ -40,9 +40,51 @@ CTX = {
 }
 
 
+
+#: Some quantities are not the fraction they are computed from. A difference of two
+#: fractions can be negative; a difference of two rates is not a rate. The committed
+#: registry says so per measurement, because the invariants layer needs to know that a
+#: negative value is legitimate there. These labels were set by hand at commit e93eb34
+#: and the generator did not learn them, so regenerating silently rewrote the units.
+UNIT_OVERRIDES = {
+    'b.ci_hi': 'difference, fraction',
+    'b.ci_lo': 'difference, fraction',
+    'b.diff': 'difference, fraction',
+    'c.excess': 'difference, fraction',
+    'h1.all.ci_hi': 'difference, per 100 tool calls',
+    'h1.all.ci_lo': 'difference, per 100 tool calls',
+    'h1.all.diff': 'difference, per 100 tool calls',
+    'h1.all.strat': 'difference, per 100 tool calls',
+    'h1.same.ci_hi': 'difference, per 100 tool calls',
+    'h1.same.ci_lo': 'difference, per 100 tool calls',
+    'h1.same.diff': 'difference, per 100 tool calls',
+    'h1.same.strat': 'difference, per 100 tool calls',
+    'h2.edit_error': 'difference, per 100 tool calls',
+    'h2.edit_error.ci_hi': 'difference, per 100 tool calls',
+    'h2.edit_error.ci_lo': 'difference, per 100 tool calls',
+    'h2.verify_failed': 'difference, per 100 tool calls',
+    'h2.verify_failed.ci_hi': 'difference, per 100 tool calls',
+    'h2.verify_failed.ci_lo': 'difference, per 100 tool calls',
+    'k.matched': 'difference, fraction',
+    'k.multi': 'difference, fraction',
+    'k.single': 'difference, fraction',
+    'm.27.ci_hi': 'difference, per 100 tool calls',
+    'm.27.ci_lo': 'difference, per 100 tool calls',
+    'm.27.strat': 'difference, per 100 tool calls',
+    'm.flash.ci_hi': 'difference, per 100 tool calls',
+    'm.flash.ci_lo': 'difference, per 100 tool calls',
+    'm.flash.strat': 'difference, per 100 tool calls',
+    'x.h2_verify_failed_rev1': 'withdrawn figure',
+    'x.h2_verify_failed_rev2': 'withdrawn figure',
+}
+
+
 def num(mid, value, expr, fmt, receipt, ctx, denom=None, renders=None, exploratory=True,
         review=None, unit='fraction', bounded_by=None):
     v = float(value)
+    # the registry, not the generator, is the authority on what a quantity is: a difference
+    # of two fractions is not a fraction, and the invariants layer must not read it as one
+    unit = UNIT_OVERRIDES.get(mid, unit)
     d = {'id': mid, 'value': v, 'derivation': expr, 'renders': renders or [fmt % v],
          'receipt': receipt, 'unit': unit, 'context': ctx}
     if denom is not None:
@@ -195,11 +237,14 @@ withdrawn = {'block': 'withdrawn', 'title': 'Withdrawn figures', 'receipt': R1, 
     {'id': 'x.usable_1344', 'value': 1344, 'derivation': None, 'renders': ['1344'],
      'receipt': R1, 'unit': 'events', 'exploratory': True, 'review': 'withdrawn',
      'context': 'eligibility without a complete post-window'},
+    # 'withdrawn figure' is not the unit of a live quantity; it is a statement that this one is
+    # not to be read as a rate at all, which is why the invariants layer must skip it rather
+    # than range-check it as per-100.
     {'id': 'x.h2_verify_failed_rev1', 'value': 1.330, 'derivation': None, 'renders': ['1.330'],
-     'receipt': R1, 'unit': 'per 100 tool calls', 'exploratory': True, 'review': 'withdrawn',
+     'receipt': R1, 'unit': 'withdrawn figure', 'exploratory': True, 'review': 'withdrawn',
      'context': 'revision 1: verification counted once per edit, denominator from H1'},
     {'id': 'x.h2_verify_failed_rev2', 'value': 0.149, 'derivation': None, 'renders': ['0.149'],
-     'receipt': R1, 'unit': 'per 100 tool calls', 'exploratory': True, 'review': 'withdrawn',
+     'receipt': R1, 'unit': 'withdrawn figure', 'exploratory': True, 'review': 'withdrawn',
      'context': 'revision 2: 40-turn numerator over 20-turn denominator'},
 ]}
 blocks.append(withdrawn)
