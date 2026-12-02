@@ -1,0 +1,70 @@
+# Provenance
+
+What happened, in the order it happened, and what can be checked. The commit and receipt
+references are the record; anything not traceable to one is recollection and is labelled
+as such at the bottom.
+
+## Sequence
+
+1. **Corpus census.** Counted the subagent session corpus and its model mix. Established
+   that the long *main* sessions were driven by remote models (deepseek-v4-pro,
+   deepseek-flash), while the local 27B's footprint is the subagent population: 1,863 of
+   2,444 runs local, 76.2%.
+2. **Compaction event extraction and the reacquisition metric.** A target is a file path
+   read or searched; overlap across a boundary is compared with a same-run pre-window and
+   with placebo positions. First pass: 1,344 events.
+3. **Six method checks** (selection, file-set size, mutation cleaning, project dependence,
+   placebo boundaries, event accounting). The conditioned estimate (+0.104 at first pass)
+   is the one that moved the finding from "opportunity" to "effect".
+4. **Friction null.** Brief features and realized friction do not co-vary with the effect,
+   and cannot: error-rate quartiles are 1.7 / 3.2 / 5.2% and repeated failed commands are
+   zero at the median. Recorded as untestable here, not as a negative result.
+5. **Compaction-count split.** Effect absent in single-compaction runs (-0.022, n=69),
+   present at three or more (0.123, n=241). This also resolved the selection question.
+6. **Repository separation.** The study moved out of `project-01` after it was pointed
+   out that a service repository is the wrong home for research data.
+7. **Publication under project-22.** `gate.json`, `data/`, `paper/main.tex`; every
+   number derived from `receipts/aggregates.json`, which is pinned by sha256.
+8. **H1 and H2 run once**, as registered. Retractions of two script bugs before the
+   results left the script (see below).
+9. **Corpus pinned to `MANIFEST.tsv`**, and H1 recomputed with the decile matching the
+   registration actually names.
+
+Commits: `8a21e2a` corpus and checks, `54b9fc7` pre-registration, `a06838c` count
+dependence and friction null, `0ef17fa` repo separation, `96ba978` publication,
+`38da35a` H1/H2, `bb76775` pinning and stratification, `7afabd4` handoff.
+
+Receipts of record: `receipts/aggregates.json` (sha256 `18fdedac…`),
+`receipts/h1h2.json` (sha256 `2619775b…`).
+
+## Statements retracted in this work, and what replaced them
+
+| retracted | replacement | why |
+|---|---|---|
+| 50,954 assistant turns on the local 27B in one session | 4,991 assistant messages, 3,484 deepseek-v4-pro, 1,507 deepseek-flash, **zero** local | the turn count came from 652 tool-result records embedding the model id as text |
+| 1,344 usable events | 1,198 | eligibility now requires a complete twenty-turn post-window |
+| ~1,590 compaction events | 2,125 | the old figure halved the record count; one record per event |
+| across-boundary reacquisition 0.2575 | 0.265 | pooling consolidated into one script, then corpus pinned |
+| H1 difference -2.081 | -1.931 pooled, -2.180 decile-stratified | placebo denominators took the real window's call count; H1 was pooled when the registration names decile matching |
+| "the default provider is the session model" | sessions ran on whatever the `model_change` records say | inferred from a config default instead of reading the sessions |
+
+Two of these were script bugs that produced plausible numbers. They are listed because a
+provenance record that only shows the surviving figures is a press release.
+
+## Not part of this work
+
+The following have been attributed to this thread in summaries and did not happen here.
+They are named so nobody cites this repository for them:
+
+- a comparison of Qwen Flash-Next and Inkling 2 Mini for long-horizon workloads;
+- a literature review of agent endurance or compaction;
+- clean-room VM experiments — proposed in an earlier discussion, never built;
+- an analysis of a 1,953-turn REPORT-002 failure trajectory;
+- an investigation of progress retention versus knowledge retention.
+
+## The one hypothesis this study does not test
+
+That reducing environmental friction makes an agent's history more suitable for
+task-preserving compaction. The current corpus cannot test it: realized friction barely
+varies across runs. Characterising the boundary and explaining what makes a history
+compaction-friendly are separate questions, and only the first has data behind it here.
