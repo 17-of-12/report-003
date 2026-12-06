@@ -56,5 +56,11 @@
    "pattern": "\\bsk-[A-Za-z0-9]{20,}",
    "why": "an API key must never be in a publication"
   }
+ ],
+ "exclude": [
+  {
+   "glob": "build/*.pdf",
+   "why": "the rendered PDF is a binary build artifact; the forbid patterns are text patterns and paper/main.tex is scanned instead"
+  }
  ]
 }
